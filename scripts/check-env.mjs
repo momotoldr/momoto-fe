@@ -112,7 +112,6 @@ if (maxItems && !(Number(maxItems) > 0)) {
 }
 
 for (const key of [
-  'VITE_BETA_MODE',
   'VITE_GROUP_MODE_ENABLED',
   'VITE_PAYMENTS_ENABLED',
   'VITE_BACKDROPS_ENABLED',
@@ -135,7 +134,6 @@ if (errors.length > 0) {
 }
 
 const flags = [
-  'BETA_MODE',
   'GROUP_MODE_ENABLED',
   'PAYMENTS_ENABLED',
   'BACKDROPS_ENABLED',

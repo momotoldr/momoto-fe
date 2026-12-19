@@ -457,10 +457,6 @@
               "Your partner enters it under \"Have an invite code?\" and presses Link partner."
             ]
           },
-          "signup": {
-            "q": "I can't create an account",
-            "a": "Momoto is in a closed beta, so new sign-ups aren't open yet. If you were invited, sign in with the details we emailed you."
-          },
           "delete": {
             "q": "How do I delete my account?",
             "a": "Deleting is permanent: it removes your account along with your strips, your unlocked copies and your partner link.",
@@ -1485,7 +1481,6 @@
     "errors": {
       "generic": "Something went wrong. Please try again.",
       "invalid_credentials": "That username or password is incorrect.",
-      "registration_closed": "Momoto is in closed beta — new accounts are not open yet.",
       "email_taken": "An account with that email already exists.",
       "invalid_input": "Please check the details and try again.",
       "google_not_configured": "Google sign-in isn't available right now.",
@@ -1651,10 +1646,6 @@
     "message": "The link may be broken, or the page may have moved. Let's get you back to something that works.",
     "backHome": "Back to home",
     "browseActivities": "Explore activities"
-  },
-  "beta": {
-    "badge": "Closed beta",
-    "message": "Momoto is testing with a small group of invited couples. If you were invited, sign in with the details we sent you — new sign-ups aren't open yet."
   },
   "checkout": {
     "title": "Checkout",

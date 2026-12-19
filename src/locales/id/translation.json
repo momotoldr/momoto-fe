@@ -456,10 +456,6 @@
               "Pasanganmu memasukkannya di \"Punya kode undangan?\" lalu menekan Tautkan pasangan."
             ]
           },
-          "signup": {
-            "q": "Saya tidak bisa membuat akun",
-            "a": "Momoto sedang dalam beta tertutup, jadi pendaftaran baru belum dibuka. Kalau kamu diundang, masuk dengan detail yang kami kirim lewat email."
-          },
           "delete": {
             "q": "Bagaimana cara menghapus akun?",
             "a": "Penghapusan bersifat permanen: akunmu dihapus bersama strip, salinan yang sudah dibuka, dan tautan pasanganmu.",
@@ -1480,7 +1476,6 @@
     "errors": {
       "generic": "Terjadi kesalahan. Coba lagi.",
       "invalid_credentials": "Nama pengguna atau kata sandi salah.",
-      "registration_closed": "Momoto sedang dalam beta tertutup — akun baru belum dibuka.",
       "email_taken": "Akun dengan email itu sudah ada.",
       "invalid_input": "Periksa kembali detailnya dan coba lagi.",
       "google_not_configured": "Masuk dengan Google belum tersedia saat ini.",
@@ -1644,10 +1639,6 @@
     "message": "Tautannya mungkin rusak, atau halamannya sudah dipindahkan. Mari kembali ke halaman yang bisa dibuka.",
     "backHome": "Kembali ke beranda",
     "browseActivities": "Jelajahi aktivitas"
-  },
-  "beta": {
-    "badge": "Beta tertutup",
-    "message": "Momoto sedang diuji bersama sekelompok kecil pasangan yang diundang. Kalau kamu diundang, masuk dengan detail yang kami kirim — pendaftaran baru belum dibuka."
   },
   "checkout": {
     "title": "Pembayaran",
