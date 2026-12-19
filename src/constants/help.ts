@@ -56,7 +56,6 @@ export const HELP_CATEGORIES: Record<SupportTopic, readonly HelpIssue[]> = {
     { key: 'forgot' },
     { key: 'verify' },
     { key: 'partner' },
-    { key: 'signup', shown: env.betaMode },
     { key: 'delete' },
     { key: 'inactive' },
   ],

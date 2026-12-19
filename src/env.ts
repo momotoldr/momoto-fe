@@ -41,16 +41,6 @@ interface AppEnv {
   /** Master switch for checkout / pay-to-download. Off = free downloads. */
   paymentsEnabled: boolean
   /**
-   * Closed-beta switch. On, the booth and the room join the login wall — every route
-   * that can start or join a session requires an account.
-   *
-   * That inverts the guest-first design on purpose and only for the beta: accounts are
-   * seeded by hand (backend `npm run seed:testers`) and signup is shut via the
-   * backend's INVITE_ONLY, so "signed in" is exactly "invited". Off restores the public
-   * booth, with the login wall back at printing where it belongs.
-   */
-  betaMode: boolean
-  /**
    * Group mode (a 2–4 person room) — see `PLAN-group-mode.md`. Off hides the Group
    * card on `/photobooth` and refuses `?mode=group`, leaving Solo and Date exactly as
    * they are.
@@ -148,12 +138,6 @@ function buildIceServers(): RTCIceServer[] {
 }
 
 /**
- * Read before the object below so `googleClientId` can consult it — the beta hides the
- * Google button rather than letting testers click something that can't work for them.
- */
-const betaMode = import.meta.env.VITE_BETA_MODE === 'true'
-
-/**
  * Before the split into core and realtime, one backend served everything from
  * `VITE_SOCKET_URL`. Both URLs fall back to it, so a build configured the old way keeps
  * sending everything to that one host — which is right until realtime is deployed, and
@@ -180,16 +164,11 @@ export const env: AppEnv = {
     secure: import.meta.env.VITE_PEERJS_SECURE === 'true',
   },
   iceServers: buildIceServers(),
-  // Blank during the closed beta: seeded accounts carry neither a googleId nor an
-  // email, so Google can never match one — the backend (INVITE_ONLY) refuses to create
-  // an account instead, and a visible button would only produce a confusing error.
-  // Empty is the app's existing "Google is off" state, so every call site already
-  // handles it: GoogleButton renders null and AppProviders skips the SDK entirely.
-  googleClientId: betaMode ? '' : (import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''),
+  // Empty is the "Google is off" state: GoogleButton renders null.
+  googleClientId: import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '',
   stripPrintPriceIdr: Number(import.meta.env.VITE_STRIP_PRINT_PRICE_IDR ?? '8999') || 8999,
   stripMaxItems: Number(import.meta.env.VITE_STRIP_MAX_ITEMS ?? '5') || 5,
   paymentsEnabled: import.meta.env.VITE_PAYMENTS_ENABLED === 'true',
-  betaMode,
   groupModeEnabled: import.meta.env.VITE_GROUP_MODE_ENABLED === 'true',
   backdropsEnabled: import.meta.env.VITE_BACKDROPS_ENABLED === 'true',
   scrapbookEnabled: import.meta.env.VITE_SCRAPBOOK_ENABLED === 'true',

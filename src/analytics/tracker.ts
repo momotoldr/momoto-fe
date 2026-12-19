@@ -48,7 +48,6 @@ export const tracker = createTracker<MomotoEvents>({
     locale: i18n.language ?? null,
     isMobile: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
     flags: {
-      beta: env.betaMode,
       payments: env.paymentsEnabled,
       group: env.groupModeEnabled,
       backdrops: env.backdropsEnabled,

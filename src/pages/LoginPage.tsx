@@ -108,16 +108,6 @@ export function LoginPage() {
             <p className={styles.subtitle}>{t('auth.login.subtitle')}</p>
           </div>
 
-          {/* Closed beta: signup is shut, so someone who arrived here without an
-              account has no way forward and no idea why. Say so above the form
-              rather than letting them work it out from a failing login. */}
-          {env.betaMode && (
-            <div className={styles.betaNotice} role="status">
-              <span className={styles.betaBadge}>{t('beta.badge')}</span>
-              <p className={styles.betaMessage}>{t('beta.message')}</p>
-            </div>
-          )}
-
           <FormProvider {...methods}>
             <form
               className={styles.form}
@@ -148,16 +138,12 @@ export function LoginPage() {
             </>
           )}
 
-          {/* Hidden during the closed beta: `/register` is unrouted there (see
-              `app/App.tsx`) and the backend's INVITE_ONLY 403s the endpoint. */}
-          {!env.betaMode && (
-            <p className={styles.footer}>
-              {t('auth.login.noAccount')}{' '}
-              <Link className={styles.footerLink} to={ROUTES.register}>
-                {t('auth.login.registerLink')}
-              </Link>
-            </p>
-          )}
+          <p className={styles.footer}>
+            {t('auth.login.noAccount')}{' '}
+            <Link className={styles.footerLink} to={ROUTES.register}>
+              {t('auth.login.registerLink')}
+            </Link>
+          </p>
         </div>
       </div>
     </main>
