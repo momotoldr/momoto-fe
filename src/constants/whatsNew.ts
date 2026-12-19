@@ -1,0 +1,69 @@
+import promoBundleEn from '@/assets/whats-new/promo-bundle-en.svg'
+import promoBundleEnMobile from '@/assets/whats-new/promo-bundle-en-mobile.svg'
+import promoBundleId from '@/assets/whats-new/promo-bundle-id.svg'
+import promoBundleIdMobile from '@/assets/whats-new/promo-bundle-id-mobile.svg'
+import promoPartnerEn from '@/assets/whats-new/promo-partner-en.svg'
+import promoPartnerEnMobile from '@/assets/whats-new/promo-partner-en-mobile.svg'
+import promoPartnerId from '@/assets/whats-new/promo-partner-id.svg'
+import promoPartnerIdMobile from '@/assets/whats-new/promo-partner-id-mobile.svg'
+import { ROUTES } from '@/constants/routes'
+
+/** One image per app language. A banner's art carries its own words, so each language
+ * gets its own file; `en` is the fallback for anything else. */
+export type BannerArt = { en: string; id: string }
+
+/** A soft-launch promo a banner advertises (docs/PLAN-promos.md). */
+export type BannerPromo = 'partner' | 'bundle'
+
+/** One slide of the landing banner carousel.
+ *
+ * `key` maps to copy under `landing.whatsNew.items.<key>.alt` — the image's alt text,
+ * which should say what the art says. */
+export interface WhatsNewBanner {
+  key: string
+  /** Wide art, drawn at `BANNER_ASPECT` (5:1, e.g. 1920x384). The banner runs edge to
+   * edge, so keep words and buttons in the middle ~70% — the outer edges sit under the
+   * arrows, and on a 1440px screen the art is shown at three quarters of its size. */
+  image: BannerArt
+  /** Art for phones (below `sm`), drawn at `BANNER_ASPECT_MOBILE` (2:1, e.g. 800x400).
+   * Optional, but a 5:1 banner on a phone is under 80px tall: give one whenever the
+   * art has words. */
+  imageMobile?: BannerArt
+  /** Where a tap goes — fixed, or picked by whether the visitor is signed in. Omit for
+   * a banner that only announces. */
+  to?: string | ((viewer: { isAuthenticated: boolean }) => string)
+  /** Set on a promo's banner: it then shows only while that promo is on for this
+   * visitor, by the same rules as the promo's chips (`useActivityPromos`). */
+  promo?: BannerPromo
+}
+
+/** Banner shapes, as width / height. The carousel reserves this box before the image
+ * loads, so art in another shape is letterboxed rather than shifting the page. */
+export const BANNER_ASPECT = 5
+export const BANNER_ASPECT_MOBILE = 2
+
+const PARTNER_TAB = `${ROUTES.profile}?tab=partner`
+
+/** In order. Banners whose promo is off are dropped; with none left the carousel hides.
+ *
+ * To add a banner: drop `<key>-en` / `<key>-id` images (and `-mobile` ones) into
+ * `src/assets/whats-new/`, import them above, add an entry here and its alt text in both
+ * locale files. The promo art bakes in "1+1" and "25%": redraw it if a promo changes. */
+export const WHATS_NEW: WhatsNewBanner[] = [
+  {
+    key: 'promoPartner',
+    image: { en: promoPartnerEn, id: promoPartnerId },
+    imageMobile: { en: promoPartnerEnMobile, id: promoPartnerIdMobile },
+    // As the result screen's invite card: guests sign in first, then land on the tab.
+    to: ({ isAuthenticated }) =>
+      isAuthenticated ? PARTNER_TAB : `${ROUTES.login}?redirect=${encodeURIComponent(PARTNER_TAB)}`,
+    promo: 'partner',
+  },
+  {
+    key: 'promoBundle',
+    image: { en: promoBundleEn, id: promoBundleId },
+    imageMobile: { en: promoBundleEnMobile, id: promoBundleIdMobile },
+    to: ROUTES.scrapbook,
+    promo: 'bundle',
+  },
+]

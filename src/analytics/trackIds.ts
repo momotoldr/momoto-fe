@@ -10,6 +10,7 @@ export const TRACK_IDS = {
   // Landing
   LANDING_HERO_OPEN_PHOTOBOOTH: 'landing.hero_open_photobooth',
   LANDING_BANNER_OPEN_PHOTOBOOTH: 'landing.banner_open_photobooth',
+  LANDING_WHATS_NEW_OPEN: 'landing.whats_new_open',
   // Header
   NAV_LOGIN: 'nav.login',
   // Photobooth: the mode cards

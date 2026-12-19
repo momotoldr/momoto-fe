@@ -179,6 +179,21 @@
         "invite": "Room code"
       },
       "rated": "Rated {{count}} out of 5"
+    },
+    "whatsNew": {
+      "label": "Promos",
+      "slide": "{{n}} of {{total}}",
+      "prev": "Previous banner",
+      "next": "Next banner",
+      "goTo": "Go to banner {{n}}",
+      "items": {
+        "promoPartner": {
+          "alt": "Promo: link your partner. Buy 1 Get 1 strips for you both. Link accounts and you both get it."
+        },
+        "promoBundle": {
+          "alt": "Promo, limited offer: scrapbook + 3 strips, 25% off. Check out a scrapbook with 3 strips."
+        }
+      }
     }
   },
   "help": {

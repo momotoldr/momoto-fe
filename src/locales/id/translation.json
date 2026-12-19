@@ -179,6 +179,21 @@
         "invite": "Kode ruangan"
       },
       "rated": "Rating {{count}} dari 5"
+    },
+    "whatsNew": {
+      "label": "Promo",
+      "slide": "{{n}} dari {{total}}",
+      "prev": "Banner sebelumnya",
+      "next": "Banner berikutnya",
+      "goTo": "Ke banner {{n}}",
+      "items": {
+        "promoPartner": {
+          "alt": "Promo: hubungkan pasanganmu. Beli 1 Gratis 1 strip untuk berdua. Tautkan akun, kalian berdua dapat."
+        },
+        "promoBundle": {
+          "alt": "Promo, penawaran terbatas: scrapbook + 3 strip, diskon 25%. Checkout scrapbook bareng 3 strip."
+        }
+      }
     }
   },
   "help": {

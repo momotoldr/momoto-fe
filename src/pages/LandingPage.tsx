@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { TRACK_IDS, trackClick, useTrackPageView } from '@/analytics'
 import { LandingStats } from '@/components/landing/LandingStats'
 import { LandingTestimonials } from '@/components/landing/LandingTestimonials'
+import { WhatsNewCarousel } from '@/components/landing/WhatsNewCarousel'
 import { ACTIVITIES } from '@/constants/activities'
 import { ROUTES } from '@/constants/routes'
 import { PromoChip } from '@/features/promos/PromoChip'
@@ -97,6 +98,7 @@ export function LandingPage() {
 
   return (
     <div className={styles.page}>
+      <WhatsNewCarousel />
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroCard}>
