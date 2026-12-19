@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#be123c"/><stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#fb7185" stop-opacity=".6"/><stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <rect width="800" height="400" fill="url(#glow)"/>
+  <path d="M740 48L743.36 56.64L752 60L743.36 63.36L740 72L736.64 63.36L728 60L736.64 56.64Z" fill="#fde047"/><path d="M770 190L772.8 197.2L780 200L772.8 202.8L770 210L767.2 202.8L760 200L767.2 197.2Z" fill="#fde047"/>
+  <text x="44" y="80" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="3" fill="#fde047">LINK YOUR PARTNER</text>
+  <text x="40" y="160" font-family="Chivo, 'Arial Black', 'Helvetica Neue', Helvetica, sans-serif" font-size="54" font-weight="900" letter-spacing="-1.5" fill="#fde047">Buy 1 Get 1</text>
+  <text x="40" y="224" font-family="Chivo, 'Arial Black', 'Helvetica Neue', Helvetica, sans-serif" font-size="54" font-weight="900" letter-spacing="-1.5" fill="#fff">strips for you both</text>
+  <text x="44" y="292" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" fill="#fff" opacity=".88">Link accounts and you both get it.</text>
+  <g transform="translate(632 252) rotate(-9 32 66)">
+    <rect width="64" height="132" fill="#fff" filter="url(#shadow)"/><rect x="4" y="4" width="56" height="60" fill="#fbcfe8"/><rect x="4" y="68" width="56" height="60" fill="#bfdbfe"/>
+    <rect x="16" y="-10" width="32" height="20" fill="#fff" opacity=".55"/>
+  </g>
+    <g transform="translate(700 252) rotate(8 32 66)">
+    <rect width="64" height="132" fill="#fff" filter="url(#shadow)"/><rect x="4" y="4" width="56" height="60" fill="#a7f3d0"/><rect x="4" y="68" width="56" height="60" fill="#ddd6fe"/>
+    <rect x="16" y="-10" width="32" height="20" fill="#fff" opacity=".55"/>
+  </g>
+    <g transform="rotate(-10 588 330)">
+    <circle cx="588" cy="330" r="46" fill="#fde047" filter="url(#shadow)"/>
+    <circle cx="588" cy="330" r="39" fill="none" stroke="#4c0519" stroke-width="2" stroke-dasharray="5 5" opacity=".5"/>
+    <text x="588" y="342.9168" text-anchor="middle" font-family="Chivo, 'Arial Black', 'Helvetica Neue', Helvetica, sans-serif" font-size="35.88" font-weight="900" fill="#4c0519">1+1</text>
+  </g>
+</svg>
