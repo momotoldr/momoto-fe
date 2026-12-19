@@ -5,7 +5,6 @@ import ApiError from '@/api/apiError'
 /** Backend error codes we have localized copy for (`auth.errors.<code>`). */
 const KNOWN_CODES = new Set([
   'invalid_credentials',
-  'registration_closed',
   'username_taken',
   'email_taken',
   'invalid_input',
