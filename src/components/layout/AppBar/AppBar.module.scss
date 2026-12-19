@@ -1,5 +1,10 @@
+/* Frosted: the page blurs through a mostly-opaque bar. `--background` is a bare HSL
+ * triplet (shadcn), so it has to go through `hsl(… / alpha)` — fed to color-mix() as it
+ * was, the value was invalid and the bar had no background at all, which only showed
+ * once the landing's bright banner scrolled under it. */
 .header {
-  @apply sticky top-0 z-50 border-b bg-[color-mix(in_oklab,var(--background)_80%,transparent)] backdrop-blur-md;
+  @apply sticky top-0 z-50 border-b backdrop-blur-md;
+  background-color: hsl(var(--background) / 88%);
 }
 
 .inner {
