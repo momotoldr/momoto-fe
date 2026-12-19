@@ -18,7 +18,7 @@ export type CommerceItem = 'strips' | 'scrapbook' | 'mixed'
 export type BoothStageName = 'lobby' | 'booth' | 'arrange' | 'result'
 export type PromoName = 'partner' | 'bundle'
 export type PromoPlacement =
-  'result' | 'profile' | 'shelf' | 'activities' | 'landing' | 'photobooth'
+  'result' | 'profile' | 'shelf' | 'activities' | 'landing' | 'photobooth' | 'banner'
 
 /** Every booth event says which booth run it belongs to (a hash of room + start, never the code). */
 type Booth = { boothSessionId: string; mode: BoothMode }

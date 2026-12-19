@@ -1,0 +1,96 @@
+/* "What's new" banners — an ad band above the landing hero.
+ *
+ * Runs edge to edge with no margin, rounding or tilt: it is meant to read as a separate
+ * advert, not as one more card on the hero's pinboard, so it sits on its own dark band
+ * rather than the hero gradient. The box keeps the banner's shape (`--banner-aspect`, set
+ * from the manifest) before the image arrives, so nothing jumps when it loads. Arrows and
+ * dots float on the art, so the band is exactly as tall as the banner. */
+
+.root {
+  @apply relative w-full bg-slate-900;
+}
+
+.track {
+  @apply flex w-full snap-x snap-mandatory overflow-x-auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  @apply w-full flex-none snap-start;
+  scroll-snap-stop: always;
+}
+
+.frame {
+  @apply block w-full;
+  aspect-ratio: var(--banner-aspect-mobile);
+
+  @screen sm {
+    aspect-ratio: var(--banner-aspect);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+  }
+}
+
+/* `contain`, not `cover`: banner art carries words, and cropping would cut them. */
+.image {
+  @apply block h-full w-full select-none object-contain;
+}
+
+/* ---- Arrows: on the banner's edges, from sm up (phones swipe) ---- */
+
+@mixin arrow {
+  @apply absolute top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-900 transition-colors sm:flex lg:h-11 lg:w-11;
+  @apply hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+
+.arrowPrev {
+  @include arrow;
+  @apply left-3 lg:left-6;
+}
+
+.arrowNext {
+  @include arrow;
+  @apply right-3 lg:right-6;
+}
+
+.arrowIcon {
+  @apply h-5 w-5;
+}
+
+/* ---- Dots: over the bottom of the banner ---- */
+
+.dots {
+  @apply absolute inset-x-0 bottom-2.5 flex justify-center gap-2 sm:bottom-3.5;
+}
+
+@mixin dot {
+  @apply h-2 rounded-full transition-all duration-300;
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+}
+
+.dot {
+  @include dot;
+  @apply w-2 bg-white/50 hover:bg-white/80;
+}
+
+.dotActive {
+  @include dot;
+  @apply w-5 bg-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .dotActive {
+    transition: none;
+  }
+}
