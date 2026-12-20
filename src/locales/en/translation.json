@@ -526,37 +526,38 @@
   },
   "terms": {
     "title": "Terms & Conditions",
-    "lastUpdated": "Last updated: November 8, 2026",
+    "lastUpdated": "Last updated: December 20, 2026",
     "intro": "Welcome to Momoto. These Terms & Conditions govern your use of our online photobooth studio — including the Virtual Photobooth, Scrapbook and other activities — available in your web browser at momoto and any related apps. By using Momoto, you agree to these terms. If you don't agree, please don't use the service.",
     "sections": {
       "service": {
         "title": "The Service",
         "body": [
-          "Momoto is an online photobooth studio for long-distance couples and friends. It lets people in different places capture moments together in real time — taking a synced photo strip, saving strips in a scrapbook, or trying other activities as we add them.",
-          "The service is provided for personal, non-commercial entertainment. Features may change, launch, or be retired over time as we keep improving Momoto."
+          "Momoto is an online photobooth studio for long-distance couples and friends. It lets people in different places capture moments together in real time — taking a synced photo strip on your own, as a couple or as a group of up to four, saving strips in a scrapbook, or trying other activities as we add them.",
+          "Momoto, and the templates, stickers and backgrounds in it, are for personal use. You may not use them commercially — for example to run a paid photobooth service, resell strips, or feature our designs in advertising — without our written permission. Your own photos remain yours to use as you like. Features may change, launch, or be retired over time as we keep improving Momoto."
         ]
       },
       "eligibility": {
         "title": "Eligibility & Access",
         "body": [
           "You must be at least 13 years old to use Momoto. If you're under the age of majority where you live, you may only use the service with the involvement of a parent or guardian.",
-          "Momoto requires a free account to access activities — sign up with your email and a password, or with Google. You're responsible for keeping your login details secure and for the device, camera, and connection you use."
+          "You can use the photobooth without an account. A free account is needed to keep strips in your cart across devices, buy clean copies, make scrapbooks and link a partner — sign up with your email and a password, or with Google. You're responsible for keeping your login details secure and for the device, camera, and connection you use."
         ]
       },
       "content": {
         "title": "Your Content & Photos",
         "body": [
-          "Your photos are yours. Photo strips are captured and composed within your own browser. When you save a strip to your cart, the composed image is uploaded to our servers and stored with your account so you can reach it across your devices; you can remove it at any time. We use your strips only to provide the service to you.",
-          "In a shared \"Couple\" session, your live camera is streamed peer-to-peer to the friend you invited, so you can pose together. Momoto only relays the connection — it doesn't record or keep that video. What each of you chooses to download or share afterward is up to you.",
+          "Your photos are yours. Photo strips are captured and composed within your own browser. If you aren't signed in, a strip you make is kept only on that device until you sign in. When you're signed in, saving a strip to your cart uploads the composed image to our servers and stores it with your account so you can reach it across your devices; you can remove it at any time. We use your strips only to provide the service to you.",
+          "In a shared \"Couple\" or \"Group\" session, your live camera is streamed peer-to-peer to the people in your room, so you can pose together. Anyone with the room code can join while a seat is free, so share it only with people you want there. Momoto only relays the connection — it doesn't record or keep that video. What each of you chooses to download or share afterward is up to you.",
           "You are responsible for the content you capture and share, and for respecting the privacy and consent of anyone who appears in it."
         ]
       },
       "payments": {
         "title": "Purchases & Payments",
         "body": [
-          "Creating strips, saving them to your cart, and sharing them are free. A clean, high-resolution copy of a strip without the watermark is an optional paid download. Prices are shown at checkout before you confirm, and you can buy several strips in a single order.",
+          "Creating strips, saving them to your cart, and sharing them are free. A clean, high-resolution copy of a strip without the watermark is an optional paid download. Prices are shown at checkout before you confirm, including any admin fee for the payment method you choose, and you can buy several strips in a single order.",
           "Payments are handled by our third-party payment provider, Midtrans. By paying, you also agree to the provider's terms. We receive confirmation that a payment succeeded and an order reference, but we don't collect or store your full card or bank details.",
-          "Because a purchase immediately unlocks a digital file for download, paid strips are generally non-refundable once unlocked — except where a refund is required by law, or where a technical fault on our side stops you from downloading a strip you paid for. If that happens, contact us and we'll put it right.",
+          "Because a purchase immediately unlocks a digital file for download, paid strips are generally non-refundable once unlocked — except where a refund is required by law, or where a technical fault on our side stops you from downloading a strip you paid for. If you've paid but your order still isn't unlocked, tap \"Check payment status\"; if it still shows unpaid, report it and we'll either unlock your order or refund the charge.",
+          "From time to time we may run promotions, such as Buy 1 Get 1 strips when you link a partner, or a discounted scrapbook bundle. Each promotion's conditions, including limits like once per account, are shown in the app. Discounts are applied automatically at checkout, never apply to the admin fee, have no cash value, and may be changed or ended at any time; an order you've already paid for keeps its price.",
           "You can remove an unlocked strip from your gallery at any time. Removing it permanently deletes its files, so a removed strip can't be restored, downloaded again or refunded. The record of your purchase stays.",
           "If your account is deleted for inactivity, everything bought with it, including unlocked strips and paid scrapbooks, is deleted too and is not refunded."
         ],
@@ -600,58 +601,61 @@
         "body": [
           "You're responsible for activity under your account and for keeping your password confidential. Provide accurate information, and don't impersonate others or create an account for someone without their permission.",
           "If you don't sign in for 90 days, we delete your account, as described in our Privacy Policy. If it has a confirmed email address, we email you before we do.",
-          "You may delete your account at any time by contacting us. We may suspend or terminate accounts that violate these terms."
+          "You can delete your account at any time from Profile → Account. Deleting it removes your strips, scrapbooks and partner link and can't be undone; anything you bought with it is not refunded, and the record of your payments is kept. We may suspend or terminate accounts that violate these terms."
         ]
       }
     }
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: November 8, 2026",
+    "lastUpdated": "Last updated: December 20, 2026",
     "intro": "Your privacy matters to us. This Privacy Policy explains what little information Momoto handles when you use our online photobooth and scrapbook at momoto, and how we keep your photos and moments yours. Momoto is designed to be privacy-conscious: your photos are made right in your browser, and we keep what we store to the minimum needed to run your account, save the strips you choose to keep, and handle any prints you buy.",
     "sections": {
       "collect": {
         "title": "Information We Collect",
         "body": [
-          "To use Momoto's activities you create an account, so we collect the details you provide: your email address, a securely hashed password (we never store it in plain text), your display name, an optional avatar, and — if you add it — the city or regency you live in (or your country and city if you live outside Indonesia). If you sign in with Google, we receive your basic Google profile (email, name, and picture).",
+          "You can use the photobooth without an account. If you create one, we collect the details you provide: your username, your email address, a securely hashed password (we never store it in plain text), your display name, an optional avatar, and — if you add it — the city or regency you live in (or your country and city if you live outside Indonesia). If you sign in with Google, we receive your basic Google profile (email, name, and picture).",
           "When you save a strip, we store the finished image with your account: a watermarked preview and, if you purchase a print, a clean unwatermarked copy. If you buy a print, our payment provider (Midtrans) processes the payment; we receive a confirmation and an order reference tied to your account, but not your full card or bank details.",
-          "To run a shared \"Couple\" session, our server briefly handles a temporary room code and the connection details needed to link you and your partner's browsers — the video and audio themselves are relayed peer-to-peer and never recorded.",
+          "To run a shared \"Couple\" or \"Group\" session, our server briefly handles a temporary room code and the connection details needed to link the browsers in your room — the video and audio themselves are relayed peer-to-peer and never recorded.",
+          "If you contact support or send us feedback, we collect what you write, the category you pick, the email address you give us so we can reply, your app language, and basic technical details about your visit that help us look into the problem.",
           "Like most websites, our hosting may process basic technical data (such as IP address and browser type) in server logs for security and reliability."
         ]
       },
       "media": {
         "title": "Photos, Video & Audio",
         "body": [
-          "Your photos are captured and composed entirely inside your own browser. The raw camera frames are never uploaded — only the finished strip you choose to save is. When you save a strip to your cart, that composed image is uploaded and stored with your account so you can find it across your devices (a free version carries a watermark; a purchased copy is clean). You can remove a saved strip from your cart at any time, which deletes it from our servers.",
-          "In a Couple session, your live camera and microphone are streamed directly to the friend you invited, peer-to-peer. Our server only helps the two browsers find each other (and may relay the stream if a direct connection isn't possible); we do not record, view, or store that video or audio."
-        ]
+          "Your photos are captured and composed entirely inside your own browser. The raw camera frames are never uploaded — only the finished strip you choose to save is. If you aren't signed in, a finished strip is saved only in your browser's storage on that device; when you sign in, it moves to your account and is removed from the device. When you're signed in, saving a strip to your cart uploads that composed image and stores it with your account so you can find it across your devices (a free version carries a watermark; a purchased copy is clean). You can remove a saved strip from your cart at any time, which deletes it from our servers.",
+          "In a Couple or Group session, your live camera and microphone are streamed directly to the other people in your room, peer-to-peer. Our server only helps the browsers find each other (and may relay the stream if a direct connection isn't possible); we do not record, view, or store that video or audio."
+        ],
+        "backdrops": "If you swap the background behind you on a strip, the cut-out is done entirely on your device. The background remover is downloaded from our site the first time you use it; your photos are never sent anywhere to do it."
       },
       "storage": {
         "title": "Cookies & Local Storage",
         "body": [
-          "Momoto uses your browser's local storage to remember small things that make the app work — such as your language preference and the state of an in-progress session so it survives a refresh. This data stays on your device.",
+          "Momoto uses your browser's local storage to remember small things that make the app work — such as keeping you signed in, your language preference, the state of an in-progress session so it survives a refresh, and strips you've made while signed out. This data stays on your device.",
           "We don't use advertising cookies or third-party tracking pixels."
         ]
       },
       "usage": {
         "title": "How We Use Information",
         "body": [
-          "We use the limited information described above only to provide the service: to connect you with your friend in a Couple session, to save the strips you choose to keep and make them available across your devices, to fulfill and confirm any prints you buy, to keep sessions running smoothly, and to protect the service against abuse.",
+          "We use the limited information described above only to provide the service: to connect you with the people in your room in a Couple or Group session, to save the strips you choose to keep and make them available across your devices, to fulfill and confirm any prints you buy, to answer your support requests, to keep sessions running smoothly, and to protect the service against abuse.",
+          "We email you only about your account and orders: to confirm your email address, reset or confirm a change to your password, send payment receipts and refund confirmations, warn you before an inactive account is deleted, and reply to your support requests.",
           "We do not sell your data, and we don't use it for advertising or profiling."
         ]
       },
       "sharing": {
         "title": "Who We Share Data With",
         "body": [
-          "In a session, the only \"sharing\" is the live camera and audio you send directly to the friend you invited during a Couple session — you choose who that is.",
+          "In a session, the only \"sharing\" is the live camera and audio you send directly to the other people in your Couple or Group session — you choose who gets the room code.",
           "If you're signed in and leave a comment with a 4 or 5-star rating beside a strip, we may feature it on our website as a testimonial, together with your display name, your city or country, your uploaded profile picture and your rating. If your account is linked to a partner at the time, their display name, city or country and uploaded profile picture may appear alongside yours. To have a testimonial removed, contact us using the details below.",
-          "Behind the scenes we rely on standard infrastructure providers (for hosting and for the connection-relay servers that WebRTC needs), and — when you buy a print — a payment provider (Midtrans) to process the transaction, purely to deliver the service. We don't sell or rent your information to anyone."
+          "Behind the scenes we rely on standard infrastructure providers (for hosting, storing strip images, sending email, and the connection-relay servers that WebRTC needs), and — when you buy a print — a payment provider (Midtrans) to process the transaction, purely to deliver the service. We don't sell or rent your information to anyone."
         ]
       },
       "retention": {
         "title": "Data Retention & Deletion",
         "body": [
-          "The strips you save are stored with your account until you remove them from your cart or gallery or delete your account, at which point their images are deleted from our servers. For a strip you paid for, we keep a record that it existed — when it was made and the order it belonged to, never the photo — as part of our payment records. Photos you don't save stay only on your device — closing the tab or clearing your browser storage removes any local session data. Room codes are temporary and expire when a session ends.",
+          "The strips you save are stored with your account until you remove them from your cart or gallery or delete your account, at which point their images are deleted from our servers. For a strip you paid for, we keep a record that it existed — when it was made and the order it belonged to, never the photo — as part of our payment records. Strips you make while signed out stay in your browser until you sign in or clear your browser storage, and any other photos you don't save stay only on your device. Room codes are temporary and expire when a session ends.",
           "If you don't sign in for 90 days, we delete your account and everything in it, including strips and scrapbooks you paid for, which are not refunded. If your account has a confirmed email address, we email you 14 days and again 3 days before, and signing in once cancels the deletion. Accounts without a confirmed email address are deleted after 180 days, without notice. As with any account deletion, the record of your payments is kept.",
           "Any basic technical log data our hosting keeps is retained only for a short period for security and then discarded."
         ]
@@ -677,8 +681,8 @@
       "accounts": {
         "title": "Your Account",
         "body": [
-          "Your account holds your email, a hashed password (or a linked Google identity), your display name, an optional avatar, and an optional city (or country, if you live outside Indonesia). You can update these any time on your profile page.",
-          "You may link your account with a partner using a one-time invite code; a link is permanent and can't be undone, though it ends if either account is deleted. To delete your account and its data, contact us using the details below."
+          "Your account holds your username, email, a hashed password (or a linked Google identity), your display name, an optional avatar, and an optional city (or country, if you live outside Indonesia). You can update these any time on your profile page.",
+          "You may link your account with a partner using a one-time invite code; a link is permanent and can't be undone, though it ends if either account is deleted. To delete your account and its data, go to Profile → Account and choose Delete account, or contact us using the details below."
         ]
       }
     }

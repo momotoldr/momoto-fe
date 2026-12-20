@@ -525,37 +525,38 @@
   },
   "terms": {
     "title": "Syarat & Ketentuan",
-    "lastUpdated": "Terakhir diperbarui: 8 November 2026",
+    "lastUpdated": "Terakhir diperbarui: 20 Desember 2026",
     "intro": "Selamat datang di Momoto. Syarat & Ketentuan ini mengatur penggunaan studio photobooth virtual kami — termasuk Photobooth Virtual, Scrapbook, dan aktivitas lainnya — yang tersedia di peramban web di momoto serta aplikasi terkait. Dengan menggunakan Momoto, kamu menyetujui ketentuan ini. Jika kamu tidak setuju, mohon jangan gunakan layanan ini.",
     "sections": {
       "service": {
         "title": "Tentang Layanan",
         "body": [
-          "Momoto adalah studio photobooth virtual untuk pasangan dan sahabat yang terpisah jarak. Layanan ini memungkinkan orang-orang di tempat berbeda mengabadikan momen bersama secara real-time — mengambil strip foto yang tersinkron, menyimpan strip dalam scrapbook, atau mencoba aktivitas lain seiring kami menambahkannya.",
-          "Layanan ini disediakan untuk hiburan pribadi dan non-komersial. Fitur dapat berubah, diluncurkan, atau dihentikan dari waktu ke waktu seiring kami terus menyempurnakan Momoto."
+          "Momoto adalah studio photobooth virtual untuk pasangan dan sahabat yang terpisah jarak. Layanan ini memungkinkan orang-orang di tempat berbeda mengabadikan momen bersama secara real-time — mengambil strip foto yang tersinkron sendirian, berdua, atau berkelompok hingga empat orang, menyimpan strip dalam scrapbook, atau mencoba aktivitas lain seiring kami menambahkannya.",
+          "Momoto, beserta template, stiker, dan latar di dalamnya, ditujukan untuk penggunaan pribadi. Kamu tidak boleh menggunakannya untuk tujuan komersial — misalnya menjalankan jasa photobooth berbayar, menjual kembali strip, atau menampilkan desain kami dalam iklan — tanpa izin tertulis dari kami. Foto kamu sendiri tetap milikmu untuk digunakan sesukamu. Fitur dapat berubah, diluncurkan, atau dihentikan dari waktu ke waktu seiring kami terus menyempurnakan Momoto."
         ]
       },
       "eligibility": {
         "title": "Kelayakan & Akses",
         "body": [
           "Kamu harus berusia minimal 13 tahun untuk menggunakan Momoto. Jika kamu di bawah usia dewasa di tempat tinggalmu, kamu hanya boleh menggunakan layanan ini dengan keterlibatan orang tua atau wali.",
-          "Momoto memerlukan akun gratis untuk mengakses aktivitas — daftar dengan email dan kata sandi, atau dengan Google. Kamu bertanggung jawab menjaga keamanan detail masukmu serta perangkat, kamera, dan koneksi yang kamu gunakan."
+          "Kamu bisa memakai photobooth tanpa akun. Akun gratis diperlukan untuk menyimpan strip di keranjang lintas perangkat, membeli salinan bersih, membuat scrapbook, dan menautkan pasangan — daftar dengan email dan kata sandi, atau dengan Google. Kamu bertanggung jawab menjaga keamanan detail masukmu serta perangkat, kamera, dan koneksi yang kamu gunakan."
         ]
       },
       "content": {
         "title": "Konten & Foto Kamu",
         "body": [
-          "Foto kamu adalah milik kamu. Strip foto diambil dan disusun di dalam peramban kamu sendiri. Saat kamu menyimpan strip ke keranjang, gambar yang sudah disusun diunggah ke server kami dan disimpan bersama akunmu sehingga bisa kamu akses di semua perangkatmu; kamu bisa menghapusnya kapan saja. Kami hanya memakai strip kamu untuk menyediakan layanan ini kepadamu.",
-          "Dalam sesi \"Berdua\" bersama, kamera langsung kamu dialirkan secara peer-to-peer ke teman yang kamu undang, sehingga kalian bisa berpose bersama. Momoto hanya meneruskan koneksi — kami tidak merekam atau menyimpan video tersebut. Apa yang masing-masing pilih untuk diunduh atau dibagikan setelahnya sepenuhnya terserah kamu.",
+          "Foto kamu adalah milik kamu. Strip foto diambil dan disusun di dalam peramban kamu sendiri. Jika kamu belum masuk, strip yang kamu buat hanya disimpan di perangkat itu sampai kamu masuk. Saat kamu sudah masuk, menyimpan strip ke keranjang akan mengunggah gambar yang sudah disusun ke server kami dan menyimpannya bersama akunmu sehingga bisa kamu akses di semua perangkatmu; kamu bisa menghapusnya kapan saja. Kami hanya memakai strip kamu untuk menyediakan layanan ini kepadamu.",
+          "Dalam sesi \"Berdua\" atau \"Grup\", kamera langsung kamu dialirkan secara peer-to-peer ke orang-orang di ruanganmu, sehingga kalian bisa berpose bersama. Siapa pun yang punya kode ruangan bisa bergabung selama masih ada kursi kosong, jadi bagikan kode itu hanya kepada orang yang kamu inginkan. Momoto hanya meneruskan koneksi — kami tidak merekam atau menyimpan video tersebut. Apa yang masing-masing pilih untuk diunduh atau dibagikan setelahnya sepenuhnya terserah kamu.",
           "Kamu bertanggung jawab atas konten yang kamu ambil dan bagikan, serta menghormati privasi dan persetujuan siapa pun yang muncul di dalamnya."
         ]
       },
       "payments": {
         "title": "Pembelian & Pembayaran",
         "body": [
-          "Membuat strip, menyimpannya ke keranjang, dan membagikannya itu gratis. Salinan strip yang bersih dan beresolusi tinggi tanpa watermark adalah unduhan berbayar yang bersifat opsional. Harga ditampilkan di halaman checkout sebelum kamu mengonfirmasi, dan kamu bisa membeli beberapa strip dalam satu pesanan.",
+          "Membuat strip, menyimpannya ke keranjang, dan membagikannya itu gratis. Salinan strip yang bersih dan beresolusi tinggi tanpa watermark adalah unduhan berbayar yang bersifat opsional. Harga ditampilkan di halaman checkout sebelum kamu mengonfirmasi, termasuk biaya admin dari metode pembayaran yang kamu pilih (jika ada), dan kamu bisa membeli beberapa strip dalam satu pesanan.",
           "Pembayaran ditangani oleh penyedia pembayaran pihak ketiga kami, Midtrans. Dengan membayar, kamu juga menyetujui ketentuan penyedia tersebut. Kami menerima konfirmasi bahwa pembayaran berhasil beserta nomor referensi pesanan, tetapi kami tidak mengumpulkan atau menyimpan detail lengkap kartu atau rekening bankmu.",
-          "Karena pembelian langsung membuka file digital untuk diunduh, strip berbayar umumnya tidak dapat dikembalikan setelah dibuka — kecuali bila pengembalian dana diwajibkan oleh hukum, atau bila ada gangguan teknis dari pihak kami yang membuat kamu tidak bisa mengunduh strip yang sudah kamu bayar. Jika itu terjadi, hubungi kami dan akan kami perbaiki.",
+          "Karena pembelian langsung membuka file digital untuk diunduh, strip berbayar umumnya tidak dapat dikembalikan setelah dibuka — kecuali bila pengembalian dana diwajibkan oleh hukum, atau bila ada gangguan teknis dari pihak kami yang membuat kamu tidak bisa mengunduh strip yang sudah kamu bayar. Jika kamu sudah membayar tetapi pesananmu belum terbuka, ketuk \"Cek status pembayaran\"; jika masih belum dibayar, laporkan dan kami akan membuka pesananmu atau mengembalikan dananya.",
+          "Sesekali kami dapat mengadakan promo, seperti Beli 1 Gratis 1 strip saat kamu menautkan pasangan, atau paket scrapbook dengan potongan harga. Syarat tiap promo, termasuk batasan seperti sekali per akun, ditampilkan di aplikasi. Potongan diterapkan otomatis saat checkout, tidak berlaku untuk biaya admin, tidak dapat ditukar uang, dan dapat diubah atau dihentikan kapan saja; pesanan yang sudah kamu bayar tetap dengan harganya.",
           "Kamu bisa menghapus strip yang sudah dibuka dari galerimu kapan saja. Menghapusnya akan menghapus filenya secara permanen, jadi strip yang sudah dihapus tidak bisa dipulihkan, diunduh lagi, atau dikembalikan dananya. Catatan pembelianmu tetap tersimpan.",
           "Jika akunmu dihapus karena tidak aktif, semua yang dibeli dengan akun itu, termasuk strip yang sudah dibuka dan scrapbook berbayar, ikut terhapus dan tidak dikembalikan dananya."
         ],
@@ -599,58 +600,61 @@
         "body": [
           "Kamu bertanggung jawab atas aktivitas di akunmu dan menjaga kerahasiaan kata sandimu. Berikan informasi yang akurat, dan jangan meniru orang lain atau membuat akun untuk seseorang tanpa izinnya.",
           "Jika kamu tidak masuk selama 90 hari, kami menghapus akunmu, seperti dijelaskan di Kebijakan Privasi kami. Jika akunmu punya alamat email yang sudah dikonfirmasi, kami mengirim email sebelum melakukannya.",
-          "Kamu bisa menghapus akunmu kapan saja dengan menghubungi kami. Kami dapat menangguhkan atau menutup akun yang melanggar ketentuan ini."
+          "Kamu bisa menghapus akunmu kapan saja dari Profil → Akun. Menghapusnya akan menghapus strip, scrapbook, dan tautan pasanganmu dan tidak dapat dibatalkan; apa pun yang kamu beli dengan akun itu tidak dikembalikan dananya, dan catatan pembayaranmu tetap disimpan. Kami dapat menangguhkan atau menutup akun yang melanggar ketentuan ini."
         ]
       }
     }
   },
   "privacy": {
     "title": "Kebijakan Privasi",
-    "lastUpdated": "Terakhir diperbarui: 8 November 2026",
+    "lastUpdated": "Terakhir diperbarui: 20 Desember 2026",
     "intro": "Privasi kamu penting bagi kami. Kebijakan Privasi ini menjelaskan sedikit informasi yang ditangani Momoto saat kamu menggunakan photobooth dan scrapbook kami di momoto, dan bagaimana kami menjaga foto serta momenmu tetap menjadi milikmu. Momoto dirancang dengan mengutamakan privasi: fotomu dibuat langsung di peramban kamu, dan kami menyimpan seminimum mungkin — hanya yang dibutuhkan untuk menjalankan akunmu, menyimpan strip yang kamu pilih untuk disimpan, dan menangani cetakan yang kamu beli.",
     "sections": {
       "collect": {
         "title": "Informasi yang Kami Kumpulkan",
         "body": [
-          "Untuk menggunakan aktivitas Momoto kamu membuat akun, jadi kami mengumpulkan detail yang kamu berikan: alamat email, kata sandi yang di-hash secara aman (tidak pernah kami simpan dalam bentuk teks biasa), nama tampilan, avatar opsional, serta — jika kamu mengisinya — kota atau kabupaten tempat tinggalmu (atau negara dan kota jika kamu tinggal di luar Indonesia). Jika kamu masuk dengan Google, kami menerima profil dasar Google-mu (email, nama, dan foto).",
+          "Kamu bisa memakai photobooth tanpa akun. Jika kamu membuat akun, kami mengumpulkan detail yang kamu berikan: nama pengguna, alamat email, kata sandi yang di-hash secara aman (tidak pernah kami simpan dalam bentuk teks biasa), nama tampilan, avatar opsional, serta — jika kamu mengisinya — kota atau kabupaten tempat tinggalmu (atau negara dan kota jika kamu tinggal di luar Indonesia). Jika kamu masuk dengan Google, kami menerima profil dasar Google-mu (email, nama, dan foto).",
           "Saat kamu menyimpan strip, kami menyimpan gambar jadinya bersama akunmu: pratinjau ber-watermark dan, jika kamu membeli cetakan, salinan bersih tanpa watermark. Jika kamu membeli cetakan, penyedia pembayaran kami (Midtrans) memproses pembayaran; kami menerima konfirmasi dan nomor referensi pesanan yang terkait dengan akunmu, tetapi bukan detail lengkap kartu atau rekening bankmu.",
-          "Untuk menjalankan sesi \"Berdua\" bersama, server kami sebentar menangani kode ruang sementara dan detail koneksi yang diperlukan untuk menghubungkan peramban kamu dan pasanganmu — video dan audionya sendiri direlai peer-to-peer dan tidak pernah direkam.",
+          "Untuk menjalankan sesi \"Berdua\" atau \"Grup\", server kami sebentar menangani kode ruangan sementara dan detail koneksi yang diperlukan untuk menghubungkan peramban di ruanganmu — video dan audionya sendiri direlai peer-to-peer dan tidak pernah direkam.",
+          "Jika kamu menghubungi dukungan atau mengirim masukan, kami mengumpulkan apa yang kamu tulis, kategori yang kamu pilih, alamat email yang kamu berikan agar kami bisa membalas, bahasa aplikasimu, dan detail teknis dasar tentang kunjunganmu yang membantu kami menelusuri masalahnya.",
           "Seperti kebanyakan situs web, hosting kami mungkin memproses data teknis dasar (seperti alamat IP dan jenis peramban) dalam log server untuk keamanan dan keandalan."
         ]
       },
       "media": {
         "title": "Foto, Video & Audio",
         "body": [
-          "Fotomu diambil dan disusun sepenuhnya di dalam peramban kamu sendiri. Bingkai kamera mentah tidak pernah diunggah — hanya strip jadi yang kamu pilih untuk disimpan. Saat kamu menyimpan strip ke keranjang, gambar yang sudah disusun itu diunggah dan disimpan bersama akunmu sehingga bisa kamu temukan di semua perangkatmu (versi gratis membawa watermark; salinan yang dibeli bersih tanpa watermark). Kamu bisa menghapus strip yang tersimpan dari keranjang kapan saja, yang menghapusnya dari server kami.",
-          "Dalam sesi Berdua, kamera langsung dan mikrofonmu dialirkan langsung ke teman yang kamu undang, secara peer-to-peer. Server kami hanya membantu kedua peramban saling menemukan (dan mungkin meneruskan aliran jika koneksi langsung tidak memungkinkan); kami tidak merekam, melihat, atau menyimpan video maupun audio tersebut."
-        ]
+          "Fotomu diambil dan disusun sepenuhnya di dalam peramban kamu sendiri. Bingkai kamera mentah tidak pernah diunggah — hanya strip jadi yang kamu pilih untuk disimpan. Jika kamu belum masuk, strip jadi hanya disimpan di penyimpanan peramban pada perangkat itu; saat kamu masuk, strip tersebut dipindahkan ke akunmu dan dihapus dari perangkat. Saat kamu sudah masuk, menyimpan strip ke keranjang akan mengunggah gambar yang sudah disusun itu dan menyimpannya bersama akunmu sehingga bisa kamu temukan di semua perangkatmu (versi gratis membawa watermark; salinan yang dibeli bersih tanpa watermark). Kamu bisa menghapus strip yang tersimpan dari keranjang kapan saja, yang menghapusnya dari server kami.",
+          "Dalam sesi Berdua atau Grup, kamera langsung dan mikrofonmu dialirkan langsung ke orang-orang lain di ruanganmu, secara peer-to-peer. Server kami hanya membantu peramban-peramban itu saling menemukan (dan mungkin meneruskan aliran jika koneksi langsung tidak memungkinkan); kami tidak merekam, melihat, atau menyimpan video maupun audio tersebut."
+        ],
+        "backdrops": "Jika kamu mengganti latar di belakangmu pada strip, pemotongan dilakukan sepenuhnya di perangkatmu. Penghapus latar diunduh dari situs kami saat pertama kali kamu memakainya; fotomu tidak pernah dikirim ke mana pun untuk itu."
       },
       "storage": {
         "title": "Cookie & Penyimpanan Lokal",
         "body": [
-          "Momoto menggunakan penyimpanan lokal peramban kamu untuk mengingat hal-hal kecil yang membuat aplikasi berjalan — seperti preferensi bahasa dan status sesi yang sedang berlangsung agar tetap ada setelah halaman dimuat ulang. Data ini tetap berada di perangkatmu.",
+          "Momoto menggunakan penyimpanan lokal peramban kamu untuk mengingat hal-hal kecil yang membuat aplikasi berjalan — seperti menjaga kamu tetap masuk, preferensi bahasa, status sesi yang sedang berlangsung agar tetap ada setelah halaman dimuat ulang, dan strip yang kamu buat saat belum masuk. Data ini tetap berada di perangkatmu.",
           "Kami tidak menggunakan cookie iklan atau piksel pelacak pihak ketiga."
         ]
       },
       "usage": {
         "title": "Bagaimana Kami Menggunakan Informasi",
         "body": [
-          "Kami menggunakan informasi terbatas yang dijelaskan di atas hanya untuk menyediakan layanan: menghubungkan kamu dengan temanmu dalam sesi Berdua, menyimpan strip yang kamu pilih untuk disimpan dan membuatnya tersedia di semua perangkatmu, memenuhi dan mengonfirmasi cetakan yang kamu beli, menjaga sesi berjalan lancar, dan melindungi layanan dari penyalahgunaan.",
+          "Kami menggunakan informasi terbatas yang dijelaskan di atas hanya untuk menyediakan layanan: menghubungkan kamu dengan orang-orang di ruanganmu dalam sesi Berdua atau Grup, menyimpan strip yang kamu pilih untuk disimpan dan membuatnya tersedia di semua perangkatmu, memenuhi dan mengonfirmasi cetakan yang kamu beli, menjawab permintaan dukunganmu, menjaga sesi berjalan lancar, dan melindungi layanan dari penyalahgunaan.",
+          "Kami hanya mengirim email tentang akun dan pesananmu: untuk mengonfirmasi alamat emailmu, mengatur ulang atau mengonfirmasi perubahan kata sandi, mengirim bukti pembayaran dan konfirmasi pengembalian dana, memberi peringatan sebelum akun yang tidak aktif dihapus, dan membalas permintaan dukunganmu.",
           "Kami tidak menjual datamu, dan kami tidak menggunakannya untuk iklan atau pembuatan profil."
         ]
       },
       "sharing": {
         "title": "Dengan Siapa Kami Membagikan Data",
         "body": [
-          "Dalam sesi, satu-satunya \"pembagian\" adalah kamera langsung dan audio yang kamu kirim langsung ke teman yang kamu undang selama sesi Berdua — kamu yang memilih siapa itu.",
+          "Dalam sesi, satu-satunya \"pembagian\" adalah kamera langsung dan audio yang kamu kirim langsung ke orang-orang lain dalam sesi Berdua atau Grup — kamu yang memilih siapa yang mendapat kode ruangan.",
           "Jika kamu masuk dan meninggalkan komentar dengan rating 4 atau 5 bintang di samping strip, kami dapat menampilkannya di situs kami sebagai testimoni, bersama nama tampilan, kota atau negaramu, foto profil yang kamu unggah, dan ratingmu. Jika saat itu akunmu tertaut dengan pasangan, nama tampilan, kota atau negara, dan foto profil yang diunggah pasanganmu dapat tampil di sampingmu. Untuk menghapus testimoni, hubungi kami melalui detail di bawah.",
-          "Di balik layar, kami mengandalkan penyedia infrastruktur standar (untuk hosting dan server relai koneksi yang dibutuhkan WebRTC), dan — saat kamu membeli cetakan — penyedia pembayaran (Midtrans) untuk memproses transaksi, semata-mata untuk menyampaikan layanan. Kami tidak menjual atau menyewakan informasimu kepada siapa pun."
+          "Di balik layar, kami mengandalkan penyedia infrastruktur standar (untuk hosting, penyimpanan gambar strip, pengiriman email, dan server relai koneksi yang dibutuhkan WebRTC), dan — saat kamu membeli cetakan — penyedia pembayaran (Midtrans) untuk memproses transaksi, semata-mata untuk menyampaikan layanan. Kami tidak menjual atau menyewakan informasimu kepada siapa pun."
         ]
       },
       "retention": {
         "title": "Penyimpanan & Penghapusan Data",
         "body": [
-          "Strip yang kamu simpan disimpan bersama akunmu sampai kamu menghapusnya dari keranjang atau galeri, atau menghapus akunmu, dan saat itu gambarnya dihapus dari server kami. Untuk strip yang kamu bayar, kami menyimpan catatan bahwa strip itu pernah ada — kapan dibuat dan pesanan mana yang mencakupnya, tidak pernah fotonya — sebagai bagian dari catatan pembayaran kami. Foto yang tidak kamu simpan tetap hanya berada di perangkatmu — menutup tab atau membersihkan penyimpanan peramban akan menghapus data sesi lokal. Kode ruang bersifat sementara dan berakhir saat sesi selesai.",
+          "Strip yang kamu simpan disimpan bersama akunmu sampai kamu menghapusnya dari keranjang atau galeri, atau menghapus akunmu, dan saat itu gambarnya dihapus dari server kami. Untuk strip yang kamu bayar, kami menyimpan catatan bahwa strip itu pernah ada — kapan dibuat dan pesanan mana yang mencakupnya, tidak pernah fotonya — sebagai bagian dari catatan pembayaran kami. Strip yang kamu buat saat belum masuk tetap berada di peramban sampai kamu masuk atau membersihkan penyimpanan peramban, dan foto lain yang tidak kamu simpan hanya berada di perangkatmu. Kode ruangan bersifat sementara dan berakhir saat sesi selesai.",
           "Jika kamu tidak masuk selama 90 hari, kami menghapus akunmu beserta seluruh isinya, termasuk strip dan scrapbook yang sudah kamu bayar, dan pembelian itu tidak dikembalikan dananya. Jika akunmu punya alamat email yang sudah dikonfirmasi, kami mengirim email 14 hari dan 3 hari sebelumnya, dan cukup masuk sekali untuk membatalkan penghapusan. Akun tanpa alamat email yang dikonfirmasi dihapus setelah 180 hari, tanpa pemberitahuan. Seperti pada setiap penghapusan akun, catatan pembayaranmu tetap disimpan.",
           "Data log teknis dasar yang disimpan hosting kami hanya dipertahankan untuk waktu singkat demi keamanan lalu dihapus."
         ]
@@ -676,8 +680,8 @@
       "accounts": {
         "title": "Akunmu",
         "body": [
-          "Akunmu menyimpan email, kata sandi yang di-hash (atau identitas Google yang tertaut), nama tampilan, avatar opsional, dan kota opsional (atau negara, jika kamu tinggal di luar Indonesia). Kamu bisa memperbarui ini kapan saja di halaman profil.",
-          "Kamu dapat menautkan akunmu dengan pasangan menggunakan kode undangan sekali pakai; tautan bersifat permanen dan tidak bisa dibatalkan, kecuali salah satu akun dihapus. Untuk menghapus akun dan datanya, hubungi kami melalui detail di bawah."
+          "Akunmu menyimpan nama pengguna, email, kata sandi yang di-hash (atau identitas Google yang tertaut), nama tampilan, avatar opsional, dan kota opsional (atau negara, jika kamu tinggal di luar Indonesia). Kamu bisa memperbarui ini kapan saja di halaman profil.",
+          "Kamu dapat menautkan akunmu dengan pasangan menggunakan kode undangan sekali pakai; tautan bersifat permanen dan tidak bisa dibatalkan, kecuali salah satu akun dihapus. Untuk menghapus akun dan datanya, buka Profil → Akun lalu pilih Hapus akun, atau hubungi kami melalui detail di bawah."
         ]
       }
     }
