@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import styles from './PrivacyPage.module.scss'
 import { useTrackPageView } from '@/analytics'
+import { env } from '@/env'
 
 /** Ordered policy sections — each maps to `privacy.sections.<key>.{title,body}` copy. */
 const SECTION_KEYS = [
@@ -16,6 +17,14 @@ const SECTION_KEYS = [
   'changes',
   'contact',
 ]
+
+/**
+ * Paragraphs that apply only while a feature is offered, appended to their section — as on
+ * the Terms page. A background-swap clause on a build without it would describe nothing.
+ */
+const FEATURE_PARAGRAPHS: Record<string, { key: string; shown: boolean }[]> = {
+  media: [{ key: 'privacy.sections.media.backdrops', shown: env.backdropsEnabled }],
+}
 
 /** Privacy Policy — static legal page */
 export function PrivacyPage() {
@@ -32,7 +41,12 @@ export function PrivacyPage() {
 
       <div className={styles.sections}>
         {SECTION_KEYS.map((key, index) => {
-          const body = t(`privacy.sections.${key}.body`, { returnObjects: true }) as string[]
+          const body = [
+            ...(t(`privacy.sections.${key}.body`, { returnObjects: true }) as string[]),
+            ...(FEATURE_PARAGRAPHS[key] ?? [])
+              .filter((paragraph) => paragraph.shown)
+              .map((paragraph) => t(paragraph.key)),
+          ]
           return (
             <section key={key} className={styles.section} aria-labelledby={`privacy-${key}`}>
               <h2 id={`privacy-${key}`} className={styles.sectionTitle}>
