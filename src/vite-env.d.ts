@@ -19,6 +19,8 @@ interface ImportMetaEnv {
   readonly VITE_TURN_USERNAME?: string
   readonly VITE_TURN_CREDENTIAL?: string
   readonly VITE_GOOGLE_CLIENT_ID?: string
+  /** Set to "false" to hide "Continue with Google". On by default. */
+  readonly VITE_GOOGLE_AUTH_ENABLED?: string
   /** Display-only price shown on the button; the server enforces the real charge. */
   readonly VITE_STRIP_PRINT_PRICE_IDR?: string
   /** Set to "true" to show checkout and require payment for clean downloads. */

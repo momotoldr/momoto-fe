@@ -26,6 +26,13 @@ interface AppEnv {
   iceServers: RTCIceServer[]
   /** Google OAuth client id for "Sign in with Google". Empty string disables it. */
   googleClientId: string
+  /**
+   * Whether to offer "Continue with Google": `VITE_GOOGLE_AUTH_ENABLED` is not `false`
+   * **and** a client id is set. On by default, so it is a kill switch rather than an
+   * opt-in. This only hides the button; core's `GOOGLE_AUTH_ENABLED` is what refuses
+   * `POST /auth/google` — flip both.
+   */
+  googleAuthEnabled: boolean
   /** Display-only strip print price (IDR); the server enforces the real amount. */
   stripPrintPriceIdr: number
   /**
@@ -164,8 +171,11 @@ export const env: AppEnv = {
     secure: import.meta.env.VITE_PEERJS_SECURE === 'true',
   },
   iceServers: buildIceServers(),
-  // Empty is the "Google is off" state: GoogleButton renders null.
+  // Empty turns Google off too (see googleAuthEnabled): GoogleButton renders null.
   googleClientId: import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '',
+  googleAuthEnabled:
+    import.meta.env.VITE_GOOGLE_AUTH_ENABLED?.trim() !== 'false' &&
+    !!import.meta.env.VITE_GOOGLE_CLIENT_ID,
   stripPrintPriceIdr: Number(import.meta.env.VITE_STRIP_PRINT_PRICE_IDR ?? '8999') || 8999,
   stripMaxItems: Number(import.meta.env.VITE_STRIP_MAX_ITEMS ?? '5') || 5,
   paymentsEnabled: import.meta.env.VITE_PAYMENTS_ENABLED === 'true',

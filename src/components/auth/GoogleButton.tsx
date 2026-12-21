@@ -16,8 +16,9 @@ interface GoogleButtonProps {
 }
 
 /**
- * "Continue with Google" — renders nothing when Google sign-in isn't configured
- * (no `VITE_GOOGLE_CLIENT_ID`), so the surrounding divider can hide too.
+ * "Continue with Google" — renders nothing when Google sign-in is off
+ * (`env.googleAuthEnabled`: no client id, or `VITE_GOOGLE_AUTH_ENABLED=false`), so the
+ * surrounding divider can hide too.
  *
  * Sends this tab to Google (see `lib/googleSignIn`); the sign-in finishes on
  * `/auth/google/callback`, not here. Our own markup rather than Google's rendered
@@ -38,7 +39,7 @@ export function GoogleButton({ returnTo }: GoogleButtonProps) {
     return () => window.removeEventListener('pageshow', onPageShow)
   }, [])
 
-  if (!env.googleClientId) return null
+  if (!env.googleAuthEnabled) return null
 
   const onClick = () => {
     setBusy(true)

@@ -120,7 +120,7 @@ export function RegisterPage() {
           </form>
         </FormProvider>
 
-        {env.googleClientId && (
+        {env.googleAuthEnabled && (
           <>
             <div className={styles.divider}>{t('auth.or')}</div>
             <div className={styles.google}>

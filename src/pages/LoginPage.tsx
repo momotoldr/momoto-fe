@@ -129,7 +129,7 @@ export function LoginPage() {
             </form>
           </FormProvider>
 
-          {env.googleClientId && (
+          {env.googleAuthEnabled && (
             <>
               <div className={styles.divider}>{t('auth.or')}</div>
               <div className={styles.google}>
