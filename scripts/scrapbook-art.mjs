@@ -315,7 +315,173 @@ const pinkGingham = {
   },
 }
 
-const THEMES = { 'kraft-notes': kraftNotes, 'pink-gingham': pinkGingham }
+// Christmas cozy: pink-gingham's geometry (same 110 frame), repainted. Red buffalo plaid
+// round ivory writing paper, candy-cane tape, holly, snow, baubles and little trees.
+
+const XMAS_RED = '#c8363d'
+const XMAS_GREEN = '#2f6b48'
+const XMAS_GOLD = '#d9a441'
+const XMAS_IVORY = '#fffaf0'
+
+/** Clip-path ids must be unique within one file; each SVG starts the count again. */
+let clipCount = 0
+
+/** Candy-cane tape: ivory band with red diagonal stripes, clipped to the band. */
+function candyTape(cx, cy, tw, th, rot) {
+  const id = `c${++clipCount}`
+  const x = r1(cx - tw / 2)
+  const y = r1(cy - th / 2)
+  const stripes = []
+  for (let sx = x - th; sx < x + tw; sx += 36) {
+    stripes.push(
+      `<path d="M${r1(sx)} ${r1(y + th)}L${r1(sx + th)} ${y}L${r1(sx + th + 18)} ${y}L${r1(sx + 18)} ${r1(y + th)}Z"/>`
+    )
+  }
+  return (
+    `<g transform="rotate(${rot} ${r1(cx)} ${r1(cy)})" opacity="0.92">` +
+    `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${r1(tw)}" height="${th}"/></clipPath>` +
+    `<rect x="${x}" y="${y}" width="${r1(tw)}" height="${th}" fill="${XMAS_IVORY}"/>` +
+    `<g clip-path="url(#${id})" fill="${XMAS_RED}">${stripes.join('')}</g>` +
+    `</g>`
+  )
+}
+
+/** A holly leaf from its stem at (0,0) along +x: three spikes a side, scooped between. */
+function hollyLeafPath(len, wid) {
+  const h = (t) => (wid / 2) * Math.sin(Math.PI * t)
+  let d = 'M0 0'
+  for (let i = 1; i <= 4; i++) {
+    const tc = (i - 0.5) / 4
+    d += ` Q${r1(tc * len)} ${r1(-h(tc) * 0.55)} ${r1((i / 4) * len)} ${r1(i === 4 ? 0 : -h(i / 4) * 1.18)}`
+  }
+  for (let i = 3; i >= 0; i--) {
+    const tc = (i + 0.5) / 4
+    d += ` Q${r1(tc * len)} ${r1(h(tc) * 0.55)} ${r1((i / 4) * len)} ${r1(i === 0 ? 0 : h(i / 4) * 1.18)}`
+  }
+  return d + 'Z'
+}
+
+/** Two holly leaves and three berries centred on (cx, cy), about `s` across. */
+function holly(cx, cy, s, rot = 0) {
+  const k = s / 100
+  const leaf = hollyLeafPath(46, 22)
+  const leafAt = (a) =>
+    `<g transform="rotate(${a})"><path d="${leaf}" fill="${XMAS_GREEN}"/><path d="M3 0L43 0" stroke="#1d4a30" stroke-width="1.6" stroke-linecap="round"/></g>`
+  const berries = [
+    [0, -4],
+    [-7, 5],
+    [7, 5],
+  ]
+    .map(([bx, by]) => `<circle cx="${bx}" cy="${by}" r="6.4" fill="${XMAS_RED}"/>`)
+    .join('')
+  return `<g transform="translate(${r1(cx)} ${r1(cy)}) rotate(${r1(rot)}) scale(${r1(k * 100) / 100})">${leafAt(-152)}${leafAt(-28)}${berries}</g>`
+}
+
+function snowflake(cx, cy, r, stroke, width) {
+  const d = []
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI / 3) * i
+    const pt = (dist, off) =>
+      `${r1(cx + dist * Math.cos(a) - off * Math.sin(a))} ${r1(cy + dist * Math.sin(a) + off * Math.cos(a))}`
+    d.push(`M${r1(cx)} ${r1(cy)}L${pt(r, 0)}`)
+    d.push(`M${pt(r * 0.82, r * 0.26)}L${pt(r * 0.55, 0)}L${pt(r * 0.82, -r * 0.26)}`)
+  }
+  return `<path d="${d.join('')}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`
+}
+
+/** A Christmas bauble: ball, cap, hook and a highlight. */
+function bauble(cx, cy, r, fill) {
+  return (
+    `<path d="M${r1(cx)} ${r1(cy - r - 18)}q-9 -10 0 -16" fill="none" stroke="#8a6a2a" stroke-width="4" stroke-linecap="round"/>` +
+    `<rect x="${r1(cx - r * 0.3)}" y="${r1(cy - r - 12)}" width="${r1(r * 0.6)}" height="16" rx="3" fill="${XMAS_GOLD}"/>` +
+    `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="${fill}"/>` +
+    `<circle cx="${r1(cx - r * 0.35)}" cy="${r1(cy - r * 0.35)}" r="${r1(r * 0.2)}" fill="#ffffff" opacity="0.6"/>`
+  )
+}
+
+/** A little three-tier tree with a star on top. */
+function tree(cx, cy, s) {
+  const tier = (top, half, h) =>
+    `<path d="M${r1(cx)} ${r1(top)}L${r1(cx + half)} ${r1(top + h)}L${r1(cx - half)} ${r1(top + h)}Z" fill="${XMAS_GREEN}"/>`
+  return (
+    `<rect x="${r1(cx - s * 0.1)}" y="${r1(cy + s * 0.55)}" width="${r1(s * 0.2)}" height="${r1(s * 0.25)}" fill="#7a5130"/>` +
+    tier(cy - s * 0.25, s * 0.6, s * 0.8) +
+    tier(cy - s * 0.6, s * 0.46, s * 0.7) +
+    tier(cy - s * 0.9, s * 0.32, s * 0.55) +
+    star(cx, cy - s * 0.95, s * 0.2, XMAS_GOLD)
+  )
+}
+
+const christmasCozy = {
+  card: '#ffffff',
+  cardShadow: '#e3cfae',
+  rule: '#ead9bd',
+  paper() {
+    // Buffalo plaid: dark bands crossing on red, the doubled-up squares near black.
+    const band = 60
+    const parts = [`<rect width="${W}" height="${H}" fill="#b7222e"/>`]
+    for (let x = 0; x < W; x += band * 2) {
+      parts.push(`<rect x="${x}" width="${band}" height="${H}" fill="#2a0b10" opacity="0.42"/>`)
+    }
+    for (let y = 0; y < H; y += band * 2) {
+      parts.push(`<rect y="${y}" width="${W}" height="${band}" fill="#2a0b10" opacity="0.42"/>`)
+    }
+    const f = GINGHAM_FRAME
+    parts.push(
+      `<rect x="${f}" y="${f}" width="${W - 2 * f}" height="${H - 2 * f}" rx="30" fill="${XMAS_IVORY}"/>`,
+      `<rect x="${f + 26}" y="${f + 26}" width="${W - 2 * f - 52}" height="${H - 2 * f - 52}" rx="20" fill="none" stroke="${XMAS_GREEN}" stroke-width="5" stroke-dasharray="18 14" stroke-linecap="round" opacity="0.7"/>`
+    )
+    return parts
+  },
+  label({ x, y, w, h }, accent) {
+    // A white card tied with a ribbon, holly at each top corner.
+    return (
+      `<rect x="${x + 10}" y="${y + 14}" width="${w}" height="${h}" rx="22" fill="${this.cardShadow}"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${this.card}"/>` +
+      `<rect x="${x}" y="${y + h - 50}" width="${w}" height="14" fill="${accent}"/>` +
+      `<rect x="${x}" y="${y + h - 30}" width="${w}" height="6" fill="${XMAS_GREEN}" opacity="0.7"/>` +
+      holly(x + 110, y + 80, 190, -10) +
+      holly(x + w - 110, y + 80, 190, 10)
+    )
+  },
+  cardTape(card, _accent, rand) {
+    return candyTape(card.x + card.w / 2, card.y, 220, 72, r1((rand() - 0.5) * 8))
+  },
+  doodle(x, y, size, rand, accent) {
+    // Keep off the plaid: the writing paper starts at the frame, its stitch 26 further in.
+    const inner = GINGHAM_FRAME + 40
+    if (x - size < inner || x + size > W - inner || y - size < inner || y + size > H - inner) {
+      return null
+    }
+    const kind = Math.floor(rand() * 5)
+    if (kind === 0) return snowflake(x, y, size, '#8fb4cc', 6)
+    if (kind === 1) return star(x, y, size * 0.9, XMAS_GOLD)
+    if (kind === 2) return holly(x, y, size * 2.2, (rand() - 0.5) * 60)
+    if (kind === 3) return bauble(x, y + size * 0.15, size * 0.6, rand() < 0.5 ? accent : XMAS_RED)
+    return tree(x, y, size * 1.05)
+  },
+  decorations: {
+    candy(w, h, m) {
+      const tw = Math.min(260, w * 0.5)
+      return [candyTape(m + w / 2, m + 8, tw, 92, -4), candyTape(m + w / 2, m + h - 8, tw, 92, 3)]
+    },
+    'candy-corners'(w, h, m) {
+      const inset = 28
+      return [
+        candyTape(m + inset, m + inset, 200, 70, -45),
+        candyTape(m + w - inset, m + inset, 200, 70, 45),
+        candyTape(m + inset, m + h - inset, 200, 70, 45),
+        candyTape(m + w - inset, m + h - inset, 200, 70, -45),
+      ]
+    },
+  },
+}
+
+const THEMES = {
+  'kraft-notes': kraftNotes,
+  'pink-gingham': pinkGingham,
+  'christmas-cozy': christmasCozy,
+}
 const theme = THEMES[templateId]
 if (!theme) {
   console.error(`scrapbook-art: no theme for ${templateId} — add one to THEMES`)
@@ -407,6 +573,7 @@ function decorationSvg(deco) {
 }
 
 function svg(w, h, parts) {
+  clipCount = 0
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
     parts.join('') +
