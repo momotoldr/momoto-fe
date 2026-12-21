@@ -1,3 +1,4 @@
+import christmasCozyLayout from '@/constants/scrapbook/christmas-cozy.layout.json'
 import kraftNotesLayout from '@/constants/scrapbook/kraft-notes.layout.json'
 import pinkGinghamLayout from '@/constants/scrapbook/pink-gingham.layout.json'
 import type { StripLayout } from '@/constants/stripTemplates'
@@ -167,6 +168,7 @@ function buildTemplate(raw: RawLayout, label: string): ScrapbookTemplate {
 export const SCRAPBOOK_TEMPLATES: ScrapbookTemplate[] = [
   buildTemplate(kraftNotesLayout as RawLayout, 'kraftNotes'),
   buildTemplate(pinkGinghamLayout as RawLayout, 'pinkGingham'),
+  buildTemplate(christmasCozyLayout as RawLayout, 'christmasCozy'),
 ]
 
 /** The template the picker opens on. */
