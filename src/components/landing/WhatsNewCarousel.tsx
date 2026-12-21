@@ -7,6 +7,7 @@ import { ANALYTICS_EVENTS, TRACK_IDS, trackClick, trackEvents } from '@/analytic
 import {
   BANNER_ASPECT,
   BANNER_ASPECT_MOBILE,
+  bannerExpired,
   type BannerPromo,
   type WhatsNewBanner,
   WHATS_NEW,
@@ -40,7 +41,7 @@ function prefersReducedMotion(): boolean {
 
 /** A full-width band of advert banners above the landing hero — today, the promos.
  *
- * The slides come from `WHATS_NEW`, minus any promo banner whose promo is off for this
+ * The slides come from `WHATS_NEW`, minus any banner past its `until` date and any promo banner whose promo is off for this
  * visitor (both flags, `/promos`, end date, account state); none left renders nothing. The track is a native
  * scroll-snap row, so phones swipe it with no gesture code, and the dots / arrows just
  * scroll it. The active slide is read back from the scroll position, which keeps the dots
@@ -60,6 +61,7 @@ export function WhatsNewCarousel() {
   const activityPromos = useActivityPromos()
 
   const banners = WHATS_NEW.flatMap((banner) => {
+    if (bannerExpired(banner)) return []
     const state = banner.promo ? promoShown(banner.promo, activityPromos) : null
     return banner.promo && !state ? [] : [{ banner, state }]
   })
