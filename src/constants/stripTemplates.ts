@@ -10,6 +10,8 @@ import hollyNight from '@/assets/templates/holly-night.svg'
 import holo from '@/assets/templates/holo.svg'
 import kraft from '@/assets/templates/kraft.svg'
 import midnightGold from '@/assets/templates/midnight-gold.svg'
+import mothersDay from '@/assets/templates/mothers-day.svg'
+import mothersDay2 from '@/assets/templates/mothers-day-2.svg'
 import newspaper from '@/assets/templates/newspaper.svg'
 import nordic from '@/assets/templates/nordic.svg'
 import orangeColorful from '@/assets/templates/orange-colorful.svg'
@@ -77,7 +79,14 @@ export interface StripTemplate {
 }
 // Define available template keys
 export type StackedTemplateId =
-  'default' | 'newspaper' | 'orange' | 'retro' | 'birthday' | 'bestFriends'
+  | 'default'
+  | 'newspaper'
+  | 'orange'
+  | 'retro'
+  | 'birthday'
+  | 'bestFriends'
+  | 'mothersDay'
+  | 'mothersDay2'
 
 // Centralize layouts in a lookup object
 const STACKED_LAYOUTS: Record<StackedTemplateId, PhotoSlot[]> = {
@@ -136,6 +145,27 @@ const STACKED_LAYOUTS: Record<StackedTemplateId, PhotoSlot[]> = {
     { x: 0.051298, y: 0.339535, w: 0.89738, h: 0.183322 },
     { x: 0.053175, y: 0.54371, w: 0.89738, h: 0.183322 },
     { x: 0.055052, y: 0.747885, w: 0.89738, h: 0.183322 },
+  ],
+  /**
+   * The four white plates in mothers-day.svg (144 x 432 art units, plates 115.5 x 76.5),
+   * grown 0.2 units a side: the plates have no border, so a slot that only matched them
+   * could leave a hairline of white around the photo on a rounding error.
+   */
+  mothersDay: [
+    { x: 0.098611, y: 0.092763, w: 0.804861, h: 0.178009 },
+    { x: 0.098611, y: 0.289638, w: 0.804861, h: 0.178009 },
+    { x: 0.098611, y: 0.486513, w: 0.804861, h: 0.178009 },
+    { x: 0.098611, y: 0.683388, w: 0.804861, h: 0.178009 },
+  ],
+  /**
+   * mothers-day-2.svg: the same plates and the same 0.2-unit bleed, stacked from the top.
+   * The last plate really is drawn 1.5 units left of the other three, so its slot is too.
+   */
+  mothersDay2: [
+    { x: 0.109303, y: 0.009227, w: 0.804861, h: 0.178009 },
+    { x: 0.109303, y: 0.200295, w: 0.804861, h: 0.178009 },
+    { x: 0.109303, y: 0.391961, w: 0.804861, h: 0.178009 },
+    { x: 0.098611, y: 0.583628, w: 0.804861, h: 0.178009 },
   ],
 }
 
@@ -250,6 +280,26 @@ export const STRIP_TEMPLATES: StripTemplate[] = [
     // holly either side of the date, a candy-cane edge below it.
     slots: getStackedSlots('default'),
     footer: { y: 0.945, color: '#fbf4e6' },
+  },
+  {
+    id: 'mothersDay',
+    label: 'mothersDay',
+    src: mothersDay,
+    aspect: STRIP_ASPECT,
+    layout: '4x1',
+    category: 'seasonal',
+    slots: getStackedSlots('mothersDay'),
+    // No footer on either Mother's Day strip: the illustration fills the band below the
+    // last plate, so there is nowhere clear to put the date.
+  },
+  {
+    id: 'mothersDay2',
+    label: 'mothersDay2',
+    src: mothersDay2,
+    aspect: STRIP_ASPECT,
+    layout: '4x1',
+    category: 'seasonal',
+    slots: getStackedSlots('mothersDay2'),
   },
   {
     id: 'film',
