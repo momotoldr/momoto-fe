@@ -1,3 +1,11 @@
+import christmasTemplatesEn from '@/assets/whats-new/christmas-templates-en.svg'
+import christmasTemplatesEnMobile from '@/assets/whats-new/christmas-templates-en-mobile.svg'
+import christmasTemplatesId from '@/assets/whats-new/christmas-templates-id.svg'
+import christmasTemplatesIdMobile from '@/assets/whats-new/christmas-templates-id-mobile.svg'
+import mothersDayTemplatesEn from '@/assets/whats-new/mothers-day-templates-en.svg'
+import mothersDayTemplatesEnMobile from '@/assets/whats-new/mothers-day-templates-en-mobile.svg'
+import mothersDayTemplatesId from '@/assets/whats-new/mothers-day-templates-id.svg'
+import mothersDayTemplatesIdMobile from '@/assets/whats-new/mothers-day-templates-id-mobile.svg'
 import promoBundleEn from '@/assets/whats-new/promo-bundle-en.svg'
 import promoBundleEnMobile from '@/assets/whats-new/promo-bundle-en-mobile.svg'
 import promoBundleId from '@/assets/whats-new/promo-bundle-id.svg'
@@ -35,6 +43,18 @@ export interface WhatsNewBanner {
   /** Set on a promo's banner: it then shows only while that promo is on for this
    * visitor, by the same rules as the promo's chips (`useActivityPromos`). */
   promo?: BannerPromo
+  /** Last day the banner shows, as `YYYY-MM-DD` in the visitor's own time zone. Omit
+   * for a banner that stays until it is taken out — set it on anything seasonal, so a
+   * stale banner can't outlive the season if nobody remembers to remove it. */
+  until?: string
+}
+
+/** True once the banner's `until` day has passed for this visitor. */
+export function bannerExpired(banner: WhatsNewBanner, now = new Date()): boolean {
+  if (!banner.until) return false
+  const [year, month, day] = banner.until.split('-').map(Number)
+  // The start of the day after `until`, local time.
+  return now >= new Date(year, month - 1, day + 1)
 }
 
 /** Banner shapes, as width / height. The carousel reserves this box before the image
@@ -50,6 +70,26 @@ const PARTNER_TAB = `${ROUTES.profile}?tab=partner`
  * `src/assets/whats-new/`, import them above, add an entry here and its alt text in both
  * locale files. The promo art bakes in "1+1" and "25%": redraw it if a promo changes. */
 export const WHATS_NEW: WhatsNewBanner[] = [
+  {
+    // Art from scripts/whats-new-mothers-day.mjs. Hari Ibu is 22 December, so this leads
+    // for its few days, then hands the front of the row back to Christmas on the 25th.
+    key: 'mothersDayTemplates',
+    image: { en: mothersDayTemplatesEn, id: mothersDayTemplatesId },
+    imageMobile: { en: mothersDayTemplatesEnMobile, id: mothersDayTemplatesIdMobile },
+    // Straight to the booth: unlike Christmas there are only strips to try.
+    to: ROUTES.photobooth,
+    until: '2026-12-24',
+  },
+  {
+    // Art from scripts/whats-new-christmas.mjs, which nests the real template art.
+    // Ahead of the promos while it's on: it's the one that goes stale.
+    key: 'christmasTemplates',
+    image: { en: christmasTemplatesEn, id: christmasTemplatesId },
+    imageMobile: { en: christmasTemplatesEnMobile, id: christmasTemplatesIdMobile },
+    // Activities, not the booth: the banner sells strips *and* the scrapbook.
+    to: ROUTES.activities,
+    until: '2027-01-06',
+  },
   {
     key: 'promoPartner',
     image: { en: promoPartnerEn, id: promoPartnerId },

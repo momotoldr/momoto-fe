@@ -187,6 +187,12 @@
       "next": "Next banner",
       "goTo": "Go to banner {{n}}",
       "items": {
+        "mothersDayTemplates": {
+          "alt": "New: Mother's Day strips are here. Two new strips for Hari Ibu, made to share with Mom."
+        },
+        "christmasTemplates": {
+          "alt": "New: Christmas templates are here. Two festive strips and a cozy Christmas scrapbook."
+        },
         "promoPartner": {
           "alt": "Promo: link your partner. Buy 1 Get 1 strips for you both. Link accounts and you both get it."
         },
@@ -806,6 +812,10 @@
     "bestFriends": "Best Friends",
     "sunset": "Sunset",
     "kraft": "Kraft",
+    "hollyNight": "Holly Night",
+    "christmasPlaid": "Christmas Plaid",
+    "mothersDay": "Mother's Day",
+    "mothersDay2": "Mom's Hug",
     "layoutLabel": "Grid",
     "layout4x1": "4×1",
     "layout2x2": "2×2",
@@ -813,7 +823,8 @@
       "minimal": "Minimal",
       "cute": "Cute",
       "retro": "Retro",
-      "aesthetic": "Aesthetic"
+      "aesthetic": "Aesthetic",
+      "seasonal": "Seasonal"
     }
   },
   "capture": {
@@ -1712,7 +1723,8 @@
   "scrapbook": {
     "templates": {
       "kraftNotes": "Kraft notes",
-      "pinkGingham": "Pink gingham"
+      "pinkGingham": "Pink gingham",
+      "christmasCozy": "Cozy Christmas"
     },
     "states": {
       "draft": "Draft",
