@@ -98,6 +98,11 @@ queries must keep them apart.
 | `boothSessionId` | **a booth run**: one room from open to Finish/expiry | derived: `sha256(roomId + sessionStart).slice(0, 16)` | one room window |
 | `userId` | an account | server-side, via identify | while signed in |
 
+> **As built (2026-12-23):** `boothSessionId` is a random id minted when someone opens a room
+> (`src/analytics/booth.ts`), not a hash: a 6-character code can be guessed back out of one. So
+> each member of a room has their own, and it is not shared between them. Call results live in
+> `src/analytics/peerCalls.ts`; `events.ts` has the final props.
+
 - **"Every session" in the request means the visit.** It is the unit the main query
   drill-down lists: one row per `sessionId` holding its ordered page views and clicks.
 - `boothSessionId` rides as a prop on every booth event. Both members of a Date/Group

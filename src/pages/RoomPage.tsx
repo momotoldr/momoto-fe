@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useBlocker, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
-import { useTrackPageView } from '@/analytics'
+import { useBoothTracking, useTrackPageView } from '@/analytics'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/constants/routes'
@@ -50,6 +50,8 @@ export function RoomPage() {
   const bypassBlockRef = useRef(false)
   const [finishOpen, setFinishOpen] = useState(false)
 
+  // Before the hooks below, which fill the stores it listens to.
+  useBoothTracking(mode, roomId ?? '')
   // Everything but solo runs through the server — a group room needs the socket for
   // exactly the same reasons a date room does.
   useRoom(roomId ?? '', { connect: mode !== 'solo' })
