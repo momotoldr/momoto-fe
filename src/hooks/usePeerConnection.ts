@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import Peer from 'peerjs'
 import type { MediaConnection } from 'peerjs'
 
+import { peerCalls } from '@/analytics'
 import { fetchIceServers } from '@/api/services/turnService'
 import { env } from '@/env'
 import { SocketEvents, type PeerAnnouncePayload, type PeerMediaStatePayload } from '@/types/events'
@@ -214,6 +215,7 @@ export function usePeerConnection() {
 
     const attach = (socketId: string, conn: MediaConnection) => {
       calls.set(socketId, { conn, since: Date.now(), live: false })
+      peerCalls.attach(socketId, conn)
       // Only worth doing beyond a pair, and only once the transport exists — PeerJS
       // creates the RTCPeerConnection with the call, but its senders have no encoding
       // parameters until negotiation has run.
@@ -238,10 +240,21 @@ export function usePeerConnection() {
       conn.on('error', forget)
       // `close` alone is not enough to notice a death: PeerJS only emits it on a
       // connection that reached `open`, which a call that was never answered never does.
-      // The ICE state is the one signal that arrives either way. `disconnected` is left
-      // alone deliberately — it is routinely transient and recovers on its own.
+      // The ICE state arrives either way. `disconnected` is left alone deliberately — it
+      // is routinely transient and recovers on its own.
       conn.on('iceStateChanged', (state) => {
         if (state === 'failed' || state === 'closed') forget()
+      })
+      // ...but for a call that was up and lost its path, Chrome's ICE state stops at
+      // `disconnected` and only the connection as a whole goes on to `failed`. Without
+      // this the call stays `live`, nobody redials, and both people look at a frozen
+      // picture for the rest of the session. PeerJS doesn't act on this state, so the dead
+      // connection is ours to close.
+      const pc = conn.peerConnection
+      pc?.addEventListener('connectionstatechange', () => {
+        if (pc.connectionState !== 'failed') return
+        forget()
+        conn.close()
       })
     }
 
@@ -355,6 +368,7 @@ export function usePeerConnection() {
       peerJsBySocket.set(from, peerJsId)
       socketByPeerJs.set(peerJsId, from)
       usePeerStore.getState().upsertPeer(from, { peerJsId })
+      peerCalls.expect(from)
 
       // Their call may already be sitting here, held because we couldn't name them.
       adoptParked(peerJsId, from)
@@ -444,7 +458,8 @@ export function usePeerConnection() {
       // moment it happens rather than waiting for a dial to fail.
       peer.on('disconnected', () => requestReconnect())
 
-      peer.on('error', () => {
+      peer.on('error', (error) => {
+        if (!myIdRef.current) peerCalls.brokerFailed(error.type)
         for (const socketId of useRoomStore.getState().peerIds) {
           if (!holds(socketId)) {
             usePeerStore.getState().upsertPeer(socketId, { status: 'error' })
@@ -492,6 +507,7 @@ export function usePeerConnection() {
       window.clearInterval(repairTimer)
       socket.off(SocketEvents.peerAnnounce, onAnnounce)
       socket.off(SocketEvents.peerMediaState, onMediaState)
+      peerCalls.stop()
       for (const { conn } of calls.values()) conn.close()
       calls.clear()
       for (const { conn, timer } of parked.values()) {
@@ -553,6 +569,7 @@ export function usePeerConnection() {
   // it rather than from an arrival or departure event: everyone who left is forgotten,
   // and everyone new is introduced to.
   useEffect(() => {
+    peerCalls.retain(peerIds)
     const present = new Set(peerIds)
     for (const socketId of [...callsRef.current.keys()]) {
       if (present.has(socketId)) continue

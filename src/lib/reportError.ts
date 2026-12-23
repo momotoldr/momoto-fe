@@ -2,8 +2,8 @@
  * Single funnel for unexpected, user-visible failures (render crashes caught by an
  * error boundary or the router's error element).
  *
- * Today it only logs. It exists so that wiring an error reporter is a one-place change
- * rather than a hunt through every `catch` — see the TODO below.
+ * Logs, then hands the error to whoever is listening: `analytics/errors.ts`, which sends
+ * it as `client_error`. A listener rather than an import, so this stays free of analytics.
  */
 
 interface ErrorContext {
@@ -15,9 +15,19 @@ interface ErrorContext {
   componentStack?: string | null
 }
 
+type ErrorListener = (error: unknown, source: string) => void
+
+let listener: ErrorListener | null = null
+
+export function setErrorListener(next: ErrorListener): void {
+  listener = next
+}
+
 export function reportError(error: unknown, context: ErrorContext): void {
   // Console first, always — this is what you have in a local dev session.
   console.error(`[${context.source}]`, error, context.componentStack ?? '')
+
+  listener?.(error, context.source)
 
   // TODO: forward to Sentry once a DSN is provisioned (see DEPLOYMENT.md go-live
   // checklist). Deliberately not installed yet — it needs a project + DSN, and the

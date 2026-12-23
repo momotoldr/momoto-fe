@@ -5,7 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
-import { TRACK_IDS, trackClick, useTrackPageView } from '@/analytics'
+import { ANALYTICS_EVENTS, TRACK_IDS, trackClick, trackEvents, useTrackPageView } from '@/analytics'
 import ApiError from '@/api/apiError'
 import { RhfInputField } from '@/components/formFields/reactHookFormFields'
 import { Button } from '@/components/ui/button'
@@ -64,6 +64,7 @@ export function PhotoboothPage() {
   // room needs for the guest to join and sync. If it fails, we surface an error and
   // stay put rather than navigating into a room nobody could join.
   const createRoom = async (mode: 'solo' | 'date' | 'group') => {
+    trackEvents(ANALYTICS_EVENTS.BOOTH_MODE_SELECTED, { mode })
     if (mode === 'solo') {
       navigate(`/room/${localRoomCode()}?mode=solo`)
       return
