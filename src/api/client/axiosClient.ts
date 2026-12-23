@@ -46,6 +46,37 @@ export const setAuthHandlers = (handlers: AuthHandlers): void => {
   authHandlers = handlers
 }
 
+export interface ApiFailure {
+  /** The path as requested, ids included: turn it into a pattern before recording it. */
+  url: string
+  method: string
+  /** `0` when nothing came back. */
+  status: number
+  /** The backend's error code, or `timeout` / `offline` / `network` when there was none. */
+  code: string
+}
+
+let apiFailureListener: ((failure: ApiFailure) => void) | null = null
+
+/** Hear about every call that finally failed (`analytics/errors.ts`). */
+export const setApiFailureListener = (listener: (failure: ApiFailure) => void): void => {
+  apiFailureListener = listener
+}
+
+/** Not called for a request we aborted, or for a 401 that a token refresh recovered. */
+const reportFailure = (
+  config: InternalAxiosRequestConfig | undefined,
+  status: number,
+  code: string
+): void => {
+  apiFailureListener?.({
+    url: config?.url ?? '',
+    method: (config?.method ?? 'get').toUpperCase(),
+    status,
+    code,
+  })
+}
+
 /**
  * Trigger the registered session-expired reaction (toast + local sign-out) from
  * outside the HTTP flow — e.g. when the socket handshake can't be re-authenticated.
@@ -247,6 +278,7 @@ const interceptErrorResponse = async (error: unknown): Promise<AxiosResponse> =>
       if (!error.config?.url?.endsWith(API_ROUTES.HEALTH)) {
         useNetworkStore.getState().reportTrouble()
       }
+      reportFailure(error.config, 0, 'timeout')
       const userMessage = getUserErrorMessage(error.config?.url ?? '', error.config?.method)
       return Promise.reject(new ApiError('', 0, defaultErrorMessage, error.code ?? '', userMessage))
     }
@@ -264,6 +296,7 @@ const interceptErrorResponse = async (error: unknown): Promise<AxiosResponse> =>
     // endpoint's own copy ("couldn't save your profile") is misleading when nothing
     // left the device.
     const offline = !useNetworkStore.getState().refresh()
+    reportFailure(error.config, 0, offline ? 'offline' : 'network')
     const userMessage = offline
       ? 'errors.offline'
       : getUserErrorMessage(error.config?.url ?? '', error.config?.method)
@@ -319,6 +352,7 @@ const interceptErrorResponse = async (error: unknown): Promise<AxiosResponse> =>
     authHandlers.onPermissionDenied?.()
   }
 
+  reportFailure(config, status, customErrorCode || backendCode)
   return Promise.reject(
     new ApiError(
       customErrorCode || backendCode,
