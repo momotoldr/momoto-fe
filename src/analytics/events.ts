@@ -20,8 +20,12 @@ export type PromoName = 'partner' | 'bundle'
 export type PromoPlacement =
   'result' | 'profile' | 'shelf' | 'activities' | 'landing' | 'photobooth' | 'banner'
 
-/** Every booth event says which booth run it belongs to (a hash of room + start, never the code). */
-type Booth = { boothSessionId: string; mode: BoothMode }
+/**
+ * Every booth event says which booth run it belongs to: a random id, minted each time
+ * someone opens a room. Nothing derived from the room code, which is short enough to be
+ * guessed back out of a hash. So two people in one room are two runs.
+ */
+export type Booth = { boothSessionId: string; mode: BoothMode }
 
 export type MomotoEvents = {
   // ── Lifecycle (L6) ────────────────────────────────────────────────────────────
@@ -47,15 +51,17 @@ export type MomotoEvents = {
   // ── Booth funnel ──────────────────────────────────────────────────────────────
   booth_mode_selected: { mode: BoothMode }
   camera_requested: Booth
-  camera_granted: Booth & { msToReady: number; deviceCount: number }
+  camera_granted: Booth & { msToReady: number }
   camera_denied: Booth & { reason: string }
   room_created: Booth & { seats: number }
   room_joined: Booth & { seats: number }
-  room_refused: Booth & { reason: 'full' | 'ended' | 'not_found' | 'busy' }
-  peer_connected: Booth & { msToConnect: number; viaTurn: boolean }
+  /** Turned away before getting in. `unreachable`: no connection to the server. */
+  room_refused: Booth & { reason: 'full' | 'ended' | 'not_found' | 'unreachable' }
+  /** See `peerCalls.ts`. `viaTurn` is `null` when the browser won't say. */
+  peer_connected: Booth & { msToConnect: number; viaTurn: boolean | null }
   peer_failed: Booth & { reason: string; msElapsed: number }
-  peer_dropped: Booth & { msIntoSession: number }
-  session_started: Booth & { seats: number }
+  peer_dropped: Booth & { msConnected: number }
+  session_started: Booth & { people: number }
   shot_taken: Booth & { index: number }
   capture_completed: Booth & { msFromStart: number }
   retake_requested: Booth & { shotIndex: number | null }
@@ -103,7 +109,18 @@ export type MomotoEvents = {
   partner_promo_earned: Record<string, never>
 
   // ── Health ────────────────────────────────────────────────────────────────────
-  client_error: { source: string; name: string; messageHash: string; route: string }
+  /**
+   * `at`: the file and line it was thrown from, which with the app version is what finds
+   * it. The message is only ever a hash: error text can hold what someone typed.
+   */
+  client_error: {
+    source: string
+    name: string
+    messageHash: string
+    at: string | null
+    route: string
+  }
+  /** `status` is `0` when nothing came back; `code` then says why (`timeout`, …). */
   api_failed: { route: string; method: string; status: number; code: string }
   network_trouble: { route: string }
   server_status_changed: { status: 'up' | 'down' | 'unknown' }
