@@ -33,9 +33,9 @@ import styles from './SupportFab.module.scss'
  * placeholder ask the questions that topic needs answered.
  *
  * Support only: this is the "something's wrong" channel, so a reply-to email is
- * required. Unprompted opinions are collected as a star rating on the strip result
- * screen (`StripRating`) instead — beside the strip that earned it, rather than from a
- * button someone has to go looking for.
+ * required. Opinions are collected by the pop-up over a finished strip
+ * (`StripFeedbackDialog`) instead — while the session is fresh, rather than from a button
+ * someone has to go looking for.
  */
 export function SupportFab() {
   const { t, i18n } = useTranslation()

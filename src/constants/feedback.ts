@@ -1,8 +1,8 @@
 import type { SupportTopic } from '@/types/feedbackType'
 
 /**
- * The star values a rating can take, in display order. Shared by the rating card on
- * the strip result screen and the aria labels that describe it.
+ * The star values a rating can take, in display order. Shared by the feedback
+ * pop-up's stars and the aria labels that describe them.
  */
 export const FEEDBACK_RATINGS = [1, 2, 3, 4, 5] as const
 
@@ -12,6 +12,12 @@ export const FEEDBACK_RATINGS = [1, 2, 3, 4, 5] as const
  * stars, not the long-form box the feedback button opens.
  */
 export const FEEDBACK_NOTE_MAX = 500
+
+/**
+ * How long a finished strip has the screen to itself before the feedback pop-up opens
+ * over it. The strip is what the person came for, so they get to see it first.
+ */
+export const FEEDBACK_POPUP_DELAY_MS = 2000
 
 /**
  * The support dialog's topics, in the order they're offered. Copy lives at

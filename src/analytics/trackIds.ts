@@ -27,6 +27,7 @@ export const TRACK_IDS = {
   RESULT_DOWNLOAD: 'result.download',
   RESULT_RETAKE: 'result.retake',
   RESULT_SHARE: 'result.share',
+  RESULT_SIGN_UP: 'result.sign_up',
   // Share dialog
   SHARE_INSTAGRAM: 'share.instagram',
   SHARE_NATIVE: 'share.native',

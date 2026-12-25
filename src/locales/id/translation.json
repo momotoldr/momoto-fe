@@ -613,7 +613,7 @@
   },
   "privacy": {
     "title": "Kebijakan Privasi",
-    "lastUpdated": "Terakhir diperbarui: 20 Desember 2026",
+    "lastUpdated": "Terakhir diperbarui: 25 Desember 2026",
     "intro": "Privasi kamu penting bagi kami. Kebijakan Privasi ini menjelaskan sedikit informasi yang ditangani Momoto saat kamu menggunakan photobooth dan scrapbook kami di momoto, dan bagaimana kami menjaga foto serta momenmu tetap menjadi milikmu. Momoto dirancang dengan mengutamakan privasi: fotomu dibuat langsung di peramban kamu, dan kami menyimpan seminimum mungkin — hanya yang dibutuhkan untuk menjalankan akunmu, menyimpan strip yang kamu pilih untuk disimpan, dan menangani cetakan yang kamu beli.",
     "sections": {
       "collect": {
@@ -653,7 +653,7 @@
         "title": "Dengan Siapa Kami Membagikan Data",
         "body": [
           "Dalam sesi, satu-satunya \"pembagian\" adalah kamera langsung dan audio yang kamu kirim langsung ke orang-orang lain dalam sesi Berdua atau Grup — kamu yang memilih siapa yang mendapat kode ruangan.",
-          "Jika kamu masuk dan meninggalkan komentar dengan rating 4 atau 5 bintang di samping strip, kami dapat menampilkannya di situs kami sebagai testimoni, bersama nama tampilan, kota atau negaramu, foto profil yang kamu unggah, dan ratingmu. Jika saat itu akunmu tertaut dengan pasangan, nama tampilan, kota atau negara, dan foto profil yang diunggah pasanganmu dapat tampil di sampingmu. Untuk menghapus testimoni, hubungi kami melalui detail di bawah.",
+          "Jika kamu masuk dan meninggalkan komentar dengan rating 4 atau 5 bintang setelah membuat strip, kami dapat menampilkannya di situs kami sebagai testimoni, bersama nama tampilan, kota atau negaramu, foto profil yang kamu unggah, dan ratingmu. Jika saat itu akunmu tertaut dengan pasangan, nama tampilan, kota atau negara, dan foto profil yang diunggah pasanganmu dapat tampil di sampingmu. Untuk menghapus testimoni, hubungi kami melalui detail di bawah.",
           "Di balik layar, kami mengandalkan penyedia infrastruktur standar (untuk hosting, penyimpanan gambar strip, pengiriman email, dan server relai koneksi yang dibutuhkan WebRTC), dan — saat kamu membeli cetakan — penyedia pembayaran (Midtrans) untuk memproses transaksi, semata-mata untuk menyampaikan layanan. Kami tidak menjual atau menyewakan informasimu kepada siapa pun."
         ]
       },
@@ -1126,8 +1126,11 @@
     "ratingSubmit": "Kirim nilai",
     "ratingSending": "Mengirim…",
     "ratingThanksTitle": "Terima kasih atas nilainya!",
-    "ratingThanksText": "Ada yang tidak berfungsi? Tombol bantuan ada di pojok kanan bawah setiap halaman.",
     "ratingError": "Gagal mengirim nilaimu. Coba lagi.",
+    "feedbackThanksText": "Ini membantu kami membuat booth jadi lebih baik.",
+    "signUpTitle": "Simpan stripmu dengan aman",
+    "signUpText": "Untuk sekarang strip hanya tersimpan di browser ini. Daftar gratis dan strip pindah ke keranjangmu.",
+    "signUpAction": "Daftar",
     "notSaved": "Belum tersimpan",
     "retrySave": "Coba lagi",
     "downloadStrip": "Unduh"
