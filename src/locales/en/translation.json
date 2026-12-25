@@ -614,7 +614,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: December 20, 2026",
+    "lastUpdated": "Last updated: December 25, 2026",
     "intro": "Your privacy matters to us. This Privacy Policy explains what little information Momoto handles when you use our online photobooth and scrapbook at momoto, and how we keep your photos and moments yours. Momoto is designed to be privacy-conscious: your photos are made right in your browser, and we keep what we store to the minimum needed to run your account, save the strips you choose to keep, and handle any prints you buy.",
     "sections": {
       "collect": {
@@ -654,7 +654,7 @@
         "title": "Who We Share Data With",
         "body": [
           "In a session, the only \"sharing\" is the live camera and audio you send directly to the other people in your Couple or Group session — you choose who gets the room code.",
-          "If you're signed in and leave a comment with a 4 or 5-star rating beside a strip, we may feature it on our website as a testimonial, together with your display name, your city or country, your uploaded profile picture and your rating. If your account is linked to a partner at the time, their display name, city or country and uploaded profile picture may appear alongside yours. To have a testimonial removed, contact us using the details below.",
+          "If you're signed in and leave a comment with a 4 or 5-star rating after making a strip, we may feature it on our website as a testimonial, together with your display name, your city or country, your uploaded profile picture and your rating. If your account is linked to a partner at the time, their display name, city or country and uploaded profile picture may appear alongside yours. To have a testimonial removed, contact us using the details below.",
           "Behind the scenes we rely on standard infrastructure providers (for hosting, storing strip images, sending email, and the connection-relay servers that WebRTC needs), and — when you buy a print — a payment provider (Midtrans) to process the transaction, purely to deliver the service. We don't sell or rent your information to anyone."
         ]
       },
@@ -1128,8 +1128,11 @@
     "ratingSubmit": "Send rating",
     "ratingSending": "Sending…",
     "ratingThanksTitle": "Thanks for the rating!",
-    "ratingThanksText": "Something not working? The support button is in the bottom-right corner of every page.",
     "ratingError": "Couldn't send your rating. Please try again.",
+    "feedbackThanksText": "It helps us make the booth better.",
+    "signUpTitle": "Keep your strips safe",
+    "signUpText": "They're only saved in this browser for now. Sign up for free and they move to your cart.",
+    "signUpAction": "Sign up",
     "notSaved": "Not saved",
     "retrySave": "Try again",
     "downloadStrip": "Download"

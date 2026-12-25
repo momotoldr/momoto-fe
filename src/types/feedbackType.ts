@@ -16,7 +16,7 @@ export interface FeedbackInput {
   /** What a support request is about. Ignored by the server on anything but `support`. */
   topic?: SupportTopic
   /**
-   * The message body. Required unless a `rating` is supplied: the rating card beside a
+   * The message body. Required unless a `rating` is supplied: the pop-up over a
    * finished strip can be one tap with nothing typed.
    */
   message?: string
