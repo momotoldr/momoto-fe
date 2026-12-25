@@ -1,0 +1,53 @@
+/* The stars are the whole question, so they take the middle and a size a thumb can't
+ * miss. */
+.stars {
+  @apply flex items-center justify-center gap-1;
+}
+
+.star {
+  @apply flex h-12 w-12 items-center justify-center rounded-md text-muted-foreground/40 transition-colors hover:text-amber-400 disabled:pointer-events-none;
+
+  svg {
+    @apply h-8 w-8;
+  }
+}
+
+.starActive {
+  @apply text-amber-400;
+
+  svg {
+    @apply fill-current;
+  }
+}
+
+/* Comment + Send, revealed by the first star tap. */
+.form {
+  @apply mt-3 flex flex-col items-stretch gap-3;
+
+  animation: ratingFormIn 0.16s ease-out;
+}
+
+@keyframes ratingFormIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 16px on a phone: anything smaller and iOS zooms the page in on focus. */
+.note {
+  @apply w-full resize-none rounded-[0.625rem] border bg-background px-3 py-2 text-base leading-[1.5] text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-60 sm:text-sm;
+}
+
+/* Doubled to outrank the button's own size utilities. */
+.send.send {
+  @apply h-12 rounded-[0.625rem] text-[0.90625rem] font-semibold;
+}
+
+.spinner {
+  @apply h-4 w-4 animate-spin;
+}

@@ -85,15 +85,16 @@
   text-wrap: pretty;
 }
 
-/* Phones stack the two actions full width; from lg they sit side by side. */
+/* Stacked full width until xl. At lg the camera rail and the strip leave this column about
+ * 310px, too narrow for both buttons in a row: the second ran off the screen. */
 .actions {
-  @apply flex w-full flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-3;
+  @apply flex w-full flex-col gap-2.5 xl:flex-row xl:flex-wrap xl:items-center xl:gap-3;
 }
 
 /* Doubled to outrank the button's own size utilities (same pattern as the booth's
  * start button). */
 .action.action {
-  @apply h-[3.125rem] w-full rounded-[0.625rem] text-[0.96875rem] font-semibold lg:h-[3.25rem] lg:w-auto lg:px-6 lg:text-base;
+  @apply h-[3.125rem] w-full rounded-[0.625rem] text-[0.96875rem] font-semibold lg:h-[3.25rem] lg:px-6 lg:text-base xl:w-auto;
 }
 
 /* ── Notes beside the artwork ────────────────────────────────────────────── */

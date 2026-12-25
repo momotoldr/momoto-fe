@@ -1,0 +1,66 @@
+/* A sheet at the bottom of a phone, where a thumb is; a card in the middle otherwise. */
+.overlay {
+  @apply fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 animate-in fade-in-0 sm:items-center;
+}
+
+.dialog {
+  @apply relative flex max-h-full w-full max-w-[25rem] flex-col gap-5 overflow-y-auto rounded-[1.75rem] border bg-card p-[1.625rem] animate-in fade-in-0 zoom-in-95 focus:outline-none;
+  box-shadow: 0 40px 80px -50px rgb(15 23 42 / 50%);
+}
+
+.close {
+  @apply absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent;
+
+  svg {
+    @apply h-[0.9375rem] w-[0.9375rem];
+  }
+}
+
+/* Padded at the sides so a long title never runs under the close button. */
+.head {
+  @apply flex flex-col items-center gap-1.5 px-8 pt-2 text-center;
+}
+
+.done {
+  @apply mb-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400;
+
+  svg {
+    @apply h-5 w-5;
+  }
+}
+
+.title {
+  @apply text-[1.1875rem] font-bold tracking-[-0.02em] text-foreground;
+  text-wrap: balance;
+}
+
+.text {
+  @apply text-[0.84375rem] leading-[1.55] text-muted-foreground;
+  text-wrap: pretty;
+}
+
+.signUp {
+  @apply flex flex-col rounded-[1.25rem] bg-muted/50 p-4 text-center;
+}
+
+.signUpTitle {
+  @apply text-[0.90625rem] font-semibold text-foreground;
+}
+
+.signUpText {
+  @apply mb-3 mt-0.5 text-[0.8125rem] leading-[1.5] text-muted-foreground;
+  text-wrap: pretty;
+}
+
+/* Doubled to outrank the button's own size utilities. */
+.action.action {
+  @apply h-12 w-full rounded-[0.625rem] text-[0.90625rem] font-semibold;
+}
+
+.signIn {
+  @apply mt-3 text-[0.8125rem] text-muted-foreground;
+
+  a {
+    @apply font-semibold text-foreground underline-offset-4 hover:underline;
+  }
+}
