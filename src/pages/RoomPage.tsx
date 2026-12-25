@@ -48,6 +48,8 @@ export function RoomPage() {
   // Set once the user confirms leaving, so the blocker lets the replace-navigation
   // through instead of re-prompting.
   const bypassBlockRef = useRef(false)
+  // Where the link that raised the leave dialog was going. Null for browser Back.
+  const leaveToRef = useRef<string | null>(null)
   const [finishOpen, setFinishOpen] = useState(false)
 
   // Before the hooks below, which fill the stores it listens to.
@@ -137,12 +139,19 @@ export function RoomPage() {
 
   // Intercept every in-app navigation away from the room ("Back home", the AppBar
   // logo, browser back) so we can confirm first.
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
+  const blocker = useBlocker(({ currentLocation, nextLocation, historyAction }) => {
+    const blocked =
       shouldConfirmLeave &&
       !bypassBlockRef.current &&
       currentLocation.pathname !== nextLocation.pathname
-  )
+    if (blocked) {
+      leaveToRef.current =
+        historyAction === 'POP'
+          ? null
+          : `${nextLocation.pathname}${nextLocation.search}${nextLocation.hash}`
+    }
+    return blocked
+  })
 
   // The session is over (its window elapsed, or the host closed the room): there is
   // nothing left to come back to, so the recovery copy is retired with it.
@@ -195,8 +204,11 @@ export function RoomPage() {
     // could see: close the tab and your strip comes back, press Back and it's gone.
     // The draft dies with the *session* (the effect above), not with the exit.
     bypassBlockRef.current = true
+    // On to wherever they were headed ("Sign up", "View in cart", the logo). Back and
+    // Finish have no destination of their own, so those return to the photobooth.
+    const target = (blocker.state === 'blocked' && leaveToRef.current) || ROUTES.photobooth
     blocker.reset?.()
-    navigate(ROUTES.photobooth, { replace: true })
+    navigate(target, { replace: true })
   }
 
   // Host-only "Finish": retire the room on the server first, so the guest is dropped

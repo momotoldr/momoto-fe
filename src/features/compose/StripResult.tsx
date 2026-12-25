@@ -9,6 +9,7 @@ import { TRACK_IDS, trackClick } from '@/analytics'
 import { Button } from '@/components/ui/button'
 import { resolveBackdrop } from '@/constants/backdrops'
 import { SHOT_COUNT } from '@/constants/capture'
+import { FEEDBACK_POPUP_DELAY_MS } from '@/constants/feedback'
 import { ROUTES } from '@/constants/routes'
 import { env } from '@/env'
 import { PromoCard } from '@/features/promos/PromoCard'
@@ -35,7 +36,7 @@ import { STRIP_TEMPLATES, STRIP_TEMPLATE_MAP } from '../../constants/stripTempla
 import { composeShareCard, type ShareCard } from '../../utils/composeShareCard'
 import { composeStrip, type ComposedStrip } from '../../utils/composeStrip'
 import { ShareStripDialog } from './ShareStripDialog'
-import { StripRating } from './StripRating'
+import { StripFeedbackDialog } from './StripFeedbackDialog'
 import styles from './StripResult.module.scss'
 
 interface StripResultProps {
@@ -47,6 +48,12 @@ interface StripResultProps {
    */
   retakeBlockedReason: string | null
 }
+
+/**
+ * The last strip the feedback pop-up opened for. Outside the component because this screen
+ * can remount over the same strip mid-session, and that isn't a reason to ask again.
+ */
+let lastPromptedResultId: string | null = null
 
 /** How few slots must remain before a save is worth warning about. */
 const LOW_SLOTS = 3
@@ -136,6 +143,23 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
   const [shareOpen, setShareOpen] = useState(false)
   const [shareCard, setShareCard] = useState<ShareCard | null>(null)
   const [shareStatus, setShareStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const feedbackDue = status === 'ready' && !feedbackOpen
+
+  // Pop the feedback question up once per created strip, a moment after it's revealed. A
+  // strip restored from a draft has no `resultId`: it was asked about when it was made.
+  useEffect(() => {
+    if (!feedbackDue || !resultId || lastPromptedResultId === resultId) return
+    const id = window.setInterval(() => {
+      // Someone already sharing or leaving isn't interrupted; it waits for that to close.
+      if (document.querySelector('[aria-modal="true"]')) return
+      window.clearInterval(id)
+      lastPromptedResultId = resultId
+      setFeedbackOpen(true)
+    }, FEEDBACK_POPUP_DELAY_MS)
+    return () => window.clearInterval(id)
+  }, [feedbackDue, resultId])
 
   const brand = t('brand.name')
 
@@ -624,10 +648,6 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
               placement="result"
             />
           )}
-
-          {/* Asked here rather than from the floating button: this is the moment the
-           * person has an opinion, and the booth hides the FAB anyway. */}
-          <StripRating sessionMode={sessionMode} />
         </div>
       </div>
 
@@ -640,6 +660,13 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
         onShare={handleShare}
         onDownload={handleShareDownload}
         onClose={() => setShareOpen(false)}
+      />
+
+      <StripFeedbackDialog
+        open={feedbackOpen}
+        sessionMode={sessionMode}
+        isGuest={!isAuthenticated}
+        onClose={() => setFeedbackOpen(false)}
       />
     </div>
   )

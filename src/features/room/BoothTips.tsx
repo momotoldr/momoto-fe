@@ -163,6 +163,8 @@ export function BoothTips({ mode }: { mode: SessionMode }) {
       // The room bar's help button opens this card; letting the outside-click close it
       // first would make the button do nothing at all.
       if (target instanceof Element && target.closest('[data-booth-tips-trigger]')) return
+      // Nor does answering a pop-up that opened itself over the page (the feedback one).
+      if (target instanceof Element && target.closest('[data-booth-tips-keep]')) return
       closeTips()
     }
     document.addEventListener('keydown', onKeyDown)
