@@ -21,6 +21,7 @@ import type { BackdropId } from '@/constants/backdrops'
 import type { PhotoFilter } from '@/constants/filters'
 import type { PlacedSticker } from '@/constants/stickers'
 import type { ResultConfig } from '@/store/usePhotosStore'
+import type { SavedTemplate } from '@/store/useTemplatesStore'
 import type { CapturedFrame } from '@/utils/captureFrame'
 
 const DB_NAME = 'momoto-booth'
@@ -66,6 +67,13 @@ export interface BoothDraft {
   /** The design frozen when that strip was created; null if none was. */
   resultConfig: ResultConfig | null
   templateId: string
+  /**
+   * The uploaded templates this draft needs, art included: the one picked, and the one the
+   * created strip was made with. Kept whole because the template may be unpublished by the
+   * time someone is back, and its photos were framed for these exact slots. Absent on drafts
+   * saved before uploads existed; built-in templates are never listed.
+   */
+  templates?: SavedTemplate[]
   filter: PhotoFilter
   /** Absent on drafts saved before backdrops existed. */
   backdrop?: BackdropId
