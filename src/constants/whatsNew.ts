@@ -16,7 +16,7 @@ import promoPartnerId from '@/assets/whats-new/promo-partner-id.svg'
 import promoPartnerIdMobile from '@/assets/whats-new/promo-partner-id-mobile.svg'
 import { ROUTES } from '@/constants/routes'
 
-/** One image per app language. A banner's art carries its own words, so each language
+/** One value per app language. A banner's art carries its own words, so each language
  * gets its own file; `en` is the fallback for anything else. */
 export type BannerArt = { en: string; id: string }
 
@@ -26,9 +26,11 @@ export type BannerPromo = 'partner' | 'bundle'
 /** One slide of the landing banner carousel.
  *
  * `key` maps to copy under `landing.whatsNew.items.<key>.alt` — the image's alt text,
- * which should say what the art says. */
+ * which should say what the art says. A banner uploaded in the portal carries its own in
+ * `alt`, and its `key` is its id. */
 export interface WhatsNewBanner {
   key: string
+  alt?: BannerArt
   /** Wide art, drawn at `BANNER_ASPECT` (5:1, e.g. 1920x384). The banner runs edge to
    * edge, so keep words and buttons in the middle ~70% — the outer edges sit under the
    * arrows, and on a 1440px screen the art is shown at three quarters of its size. */
@@ -62,11 +64,15 @@ export function bannerExpired(banner: WhatsNewBanner, now = new Date()): boolean
 export const BANNER_ASPECT = 5
 export const BANNER_ASPECT_MOBILE = 2
 
+/** When a banner shows its phone art: below `sm`. */
+export const BANNER_MOBILE_MEDIA = '(max-width: 639px)'
+
 const PARTNER_TAB = `${ROUTES.profile}?tab=partner`
 
-/** In order. Banners whose promo is off are dropped; with none left the carousel hides.
+/** The built-in banners, in order. Banners whose promo is off are dropped.
  *
- * To add a banner: drop `<key>-en` / `<key>-id` images (and `-mobile` ones) into
+ * Banners uploaded in the portal go before these (`hooks/useUploadedBanners`), so a seasonal
+ * one belongs there and needs no release. To add one here instead: drop `<key>-en` / `<key>-id` images (and `-mobile` ones) into
  * `src/assets/whats-new/`, import them above, add an entry here and its alt text in both
  * locale files. The promo art bakes in "1+1" and "25%": redraw it if a promo changes. */
 export const WHATS_NEW: WhatsNewBanner[] = [

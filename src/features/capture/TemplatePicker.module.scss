@@ -57,7 +57,16 @@
 
 /* The ring hugs the strip thumbnail, not its label. */
 .thumbWrap {
-  @apply inline-flex overflow-hidden rounded-md;
+  @apply relative inline-flex overflow-hidden rounded-md;
+}
+
+/* Over an uploaded design while its full art downloads. */
+.loading {
+  @apply absolute inset-0 flex items-center justify-center bg-background/70 text-foreground;
+}
+
+.loadingSpinner {
+  @apply h-5 w-5 animate-spin;
 }
 
 .optionActive .thumbWrap {

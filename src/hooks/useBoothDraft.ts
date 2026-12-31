@@ -3,13 +3,16 @@ import { toast } from 'sonner'
 
 import { resolveBackdrop } from '@/constants/backdrops'
 import { SHOT_COUNT } from '@/constants/capture'
+import { DEFAULT_TEMPLATE_ID } from '@/constants/stripTemplates'
 import i18n from '@/lib/i18n'
 import { usePhotosStore } from '@/store/usePhotosStore'
 import { useSessionStore } from '@/store/useSessionStore'
 import { useStripStore } from '@/store/useStripStore'
+import { isTemplateAvailable, savedTemplates, useTemplatesStore } from '@/store/useTemplatesStore'
 
 import type { SessionMode } from '@/types/roomsType'
 import {
+  type BoothDraft,
   boothDraftId,
   deleteBoothDraft,
   isDraftUsable,
@@ -28,6 +31,27 @@ const SAVE_DEBOUNCE_MS = 400
 
 /** IndexedDB can be unavailable (private mode, embedded webviews) — never fatal. */
 const ignore = () => undefined
+
+/**
+ * The draft with any template that couldn't be brought back swapped for Classic, and whether
+ * that changes the strip on screen.
+ *
+ * A created strip whose design is gone goes back to the arrange step: redrawing it on Classic
+ * would show a strip that isn't the one already saved.
+ */
+function withUsableTemplates(draft: BoothDraft): { draft: BoothDraft; templateLost: boolean } {
+  const resultLost =
+    draft.resultConfig !== null && !isTemplateAvailable(draft.resultConfig.templateId)
+  const choiceLost = !isTemplateAvailable(draft.templateId)
+  const usable = { ...draft }
+  if (choiceLost) usable.templateId = DEFAULT_TEMPLATE_ID
+  if (resultLost) {
+    usable.resultConfig = null
+    usable.selection = null
+    usable.reviewing = true
+  }
+  return { draft: usable, templateLost: draft.resultConfig ? resultLost : choiceLost }
+}
 
 /**
  * Keeps a recovery copy of the booth's work in progress, and puts it back when
@@ -55,8 +79,12 @@ export function useBoothDraft(mode: SessionMode, roomId: string) {
     void sweepBoothDrafts().catch(ignore)
 
     void loadBoothDraft(draftId)
-      .then((draft) => {
-        if (cancelled || !draft || !isDraftUsable(draft)) return
+      .then(async (saved) => {
+        if (!saved || !isDraftUsable(saved)) return
+        // Before the shots: the screens they open draw the strip straight away.
+        await useTemplatesStore.getState().restore(saved.templates ?? [])
+        if (cancelled) return
+        const { draft, templateLost } = withUsableTemplates(saved)
         const before = usePhotosStore.getState().frames.length
         usePhotosStore.getState().restoreDraft(draft)
         // The store refuses the draft if shooting has already started again; only
@@ -71,6 +99,7 @@ export function useBoothDraft(mode: SessionMode, roomId: string) {
         useStripStore.getState().setBackdrop(resolveBackdrop(draft.backdrop))
         useStripStore.getState().setStickers(draft.stickers)
         toast.success(i18n.t('capture.draftRestored', { count: draft.frames.length }))
+        if (templateLost) toast.warning(i18n.t('capture.draftTemplateLost'))
       })
       .catch(ignore)
 
@@ -104,6 +133,10 @@ export function useBoothDraft(mode: SessionMode, roomId: string) {
         selection,
         resultConfig: selection ? photos.resultConfig : null,
         templateId: strip.templateId,
+        templates: savedTemplates([
+          strip.templateId,
+          selection ? photos.resultConfig?.templateId : undefined,
+        ]),
         filter: strip.filter,
         backdrop: strip.backdrop,
         stickers: strip.stickers,

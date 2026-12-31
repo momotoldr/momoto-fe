@@ -37,6 +37,12 @@ export const API_ROUTES = {
     (provinceCode: string) => `/locations/provinces/${encodeURIComponent(provinceCode)}/regions`
   ),
 
+  /** Strip templates uploaded in the portal, in season now. `GET /strip-templates`. */
+  STRIP_TEMPLATES: '/strip-templates',
+
+  /** Landing banners uploaded in the portal, in season now. `GET /banners`. */
+  BANNERS: '/banners',
+
   /** Published landing-page testimonials. `GET /testimonials`. */
   TESTIMONIALS: '/testimonials',
 

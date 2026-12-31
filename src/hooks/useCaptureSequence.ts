@@ -4,9 +4,10 @@ import { useCallback, useEffect } from 'react'
 import { usePhotosStore } from '@/store/usePhotosStore'
 import { useRoomStore } from '@/store/useRoomStore'
 import { useStripStore } from '@/store/useStripStore'
+import { resolveTemplate } from '@/store/useTemplatesStore'
 
 import { MIRROR_CAPTURE, SHOT_COUNT, SHOT_REVIEW_MS } from '@/constants/capture'
-import { STRIP_TEMPLATES, STRIP_TEMPLATE_MAP, slotAspect } from '@/constants/stripTemplates'
+import { slotAspect } from '@/constants/stripTemplates'
 import { captureCompositeFrame, type CompositeSource } from '@/utils/captureFrame'
 
 /**
@@ -47,8 +48,7 @@ export function useCaptureSequence(
         if (video) sources.push({ video, mirror: false })
       }
     }
-    const { templateId } = useStripStore.getState()
-    const template = STRIP_TEMPLATE_MAP[templateId] ?? STRIP_TEMPLATES[0]
+    const template = resolveTemplate(useStripStore.getState().templateId)
     // The grid is the one pinned when this run started, not a fresh count of who
     // happens to be rendering right now.
     const { captureTiles } = usePhotosStore.getState()

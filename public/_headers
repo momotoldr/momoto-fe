@@ -18,6 +18,12 @@
 # `e.` / `e-staging.momotoldr.com` is momoto-analytics (tracking events, see
 # src/analytics). Deliberately meaningless names: blockers match `analytics.`/`track.`.
 #
+# `media.` / `media-staging.momotoldr.com` is the public bucket holding strip templates and
+# landing banners uploaded in the portal. The booth downloads a template's art with `fetch`
+# (src/store/useTemplatesStore.ts), so it needs `connect-src`; its thumbnails and the banners
+# are plain images, covered by `img-src https:`. Without it, picking an uploaded template
+# always fails. scripts/smoke.mjs checks for it.
+#
 # Midtrans needs no allowlist entry of its own any more. Checkout is our own UI talking
 # to our own API (Core API is server-to-server), and the only Midtrans-hosted asset the
 # browser loads is the QR image — already covered by `img-src https:`. The former
@@ -49,7 +55,7 @@
 # connect-src and frame-src, plus apis.google.com — restore them only if that comes back.)
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://api.momotoldr.com wss://api.momotoldr.com https://realtime.momotoldr.com wss://realtime.momotoldr.com https://peer.momotoldr.com wss://peer.momotoldr.com https://api-staging.momotoldr.com wss://api-staging.momotoldr.com https://realtime-staging.momotoldr.com wss://realtime-staging.momotoldr.com https://peer-staging.momotoldr.com wss://peer-staging.momotoldr.com https://e.momotoldr.com https://e-staging.momotoldr.com https://b0b4459f630920626614f29ce75a51d0.r2.cloudflarestorage.com; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://api.momotoldr.com wss://api.momotoldr.com https://realtime.momotoldr.com wss://realtime.momotoldr.com https://peer.momotoldr.com wss://peer.momotoldr.com https://api-staging.momotoldr.com wss://api-staging.momotoldr.com https://realtime-staging.momotoldr.com wss://realtime-staging.momotoldr.com https://peer-staging.momotoldr.com wss://peer-staging.momotoldr.com https://e.momotoldr.com https://e-staging.momotoldr.com https://media.momotoldr.com https://media-staging.momotoldr.com https://b0b4459f630920626614f29ce75a51d0.r2.cloudflarestorage.com; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(self "https://app.midtrans.com" "https://app.sandbox.midtrans.com"), usb=()

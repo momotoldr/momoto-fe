@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { SHOT_COUNT } from '@/constants/capture'
 import { CountdownOverlay } from '@/features/capture/CountdownOverlay'
 import { StripPreview } from '@/features/capture/StripPreview'
-import { STRIP_TEMPLATES, STRIP_TEMPLATE_MAP, slotAspect } from '@/constants/stripTemplates'
+import { slotAspect } from '@/constants/stripTemplates'
 import { compositeGrid } from '@/utils/captureFrame'
 import { minSessionMembers } from '@/utils/rooms'
 import { StripSelector } from '@/features/capture/StripSelector'
@@ -26,6 +26,7 @@ import { usePeerStore } from '@/store/usePeerStore'
 import { usePhotosStore } from '@/store/usePhotosStore'
 import { useRoomStore } from '@/store/useRoomStore'
 import { useStripStore } from '@/store/useStripStore'
+import { useTemplate } from '@/store/useTemplatesStore'
 
 import type { SessionMode } from '@/types/roomsType'
 import { notifyMessage, notifyWarning } from '@/lib/notify'
@@ -147,7 +148,7 @@ export function CameraStage({ mode }: { mode: SessionMode }) {
   // split between however many cameras are in the room. Without this the tiles are
   // portrait while every slot is landscape, so the strip crops the framing away —
   // worst in solo, where nothing shares the slot. Changing template reshapes them.
-  const template = STRIP_TEMPLATE_MAP[templateId] ?? STRIP_TEMPLATES[0]
+  const template = useTemplate(templateId)
   // Everyone whose picture we actually have, in room order. Only these get a tile — and
   // only these become cells in the cut — so the stage stays a preview of the strip
   // rather than of the guest list.
