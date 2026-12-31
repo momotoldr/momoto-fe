@@ -52,11 +52,21 @@ export const STRIP_LAYOUTS: StripLayout[] = ['4x1', '2x2']
 export const TEMPLATE_CATEGORIES = ['minimal', 'cute', 'retro', 'aesthetic', 'seasonal'] as const
 export type TemplateCategory = (typeof TEMPLATE_CATEGORIES)[number]
 
+/** The languages an uploaded template is named in. */
+export const TEMPLATE_LANGUAGES = ['en', 'id'] as const
+export type TemplateLanguage = (typeof TEMPLATE_LANGUAGES)[number]
+
 export interface StripTemplate {
   id: string
-  /** i18n key suffix under `templates.*` for the label. */
-  label: string
-  /** Bundled SVG background url (Vite fingerprints it to a same-origin URL). */
+  /** i18n key suffix under `templates.*` for the label. Absent on an uploaded template. */
+  label?: string
+  /** An uploaded template's own names, which stand in for `label`. */
+  names?: Record<TemplateLanguage, string>
+  /**
+   * Background art: a bundled SVG (Vite fingerprints it to a same-origin URL), or an object
+   * URL for an uploaded template. Never another host's address: a canvas that draws one
+   * can't be saved.
+   */
   src: string
   /** Strip aspect ratio (width / height). */
   aspect: number
@@ -77,6 +87,19 @@ export interface StripTemplate {
    */
   footer?: { y: number; color: string }
 }
+
+/**
+ * A template uploaded in the portal, as `GET /strip-templates` lists it. It has no `src`: it
+ * can't be shot with until its art is on this device (`store/useTemplatesStore`).
+ */
+export interface UploadedTemplate extends Omit<StripTemplate, 'src' | 'label' | 'names'> {
+  names: Record<TemplateLanguage, string>
+  /** The full art, 1400 px wide. */
+  artUrl: string
+  /** The picker's small copy. */
+  thumbUrl: string
+}
+
 // Define available template keys
 export type StackedTemplateId =
   | 'default'
@@ -500,16 +523,7 @@ export function slotRadius(slot: PhotoSlot, aspect: number): string | undefined 
   return `${horizontal}% / ${vertical}%`
 }
 
-/**
- * Templates of one layout, in registry order. The picker shows one layout at a time,
- * behind a grid toggle, rather than one mixed row: a 2x2 card is 2:3 where a 4x1
- * ribbon is 1:3, so side by side the odd one out reads as a broken thumbnail instead
- * of a different format.
- */
-export function templatesForLayout(layout: StripLayout): StripTemplate[] {
-  return STRIP_TEMPLATES.filter((template) => template.layout === layout)
-}
-
+/** The bundled templates only. To look one up by id, use `resolveTemplate` or `useTemplate`. */
 export const STRIP_TEMPLATE_MAP = Object.fromEntries(
   STRIP_TEMPLATES.map((template) => [template.id, template])
 ) as Record<string, StripTemplate>

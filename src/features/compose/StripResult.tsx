@@ -20,6 +20,7 @@ import { usePromoStore } from '@/store/usePromoStore'
 import { useScrapbookStore } from '@/store/useScrapbookStore'
 import { usePhotosStore } from '@/store/usePhotosStore'
 import { useRoomStore } from '@/store/useRoomStore'
+import { useTemplate, useTemplateName } from '@/store/useTemplatesStore'
 import { resolveSessionMode } from '@/utils/rooms'
 import { framesWithBackdrop } from '@/utils/backdrop'
 import { dataUrlToBlob } from '@/utils/dataUrl'
@@ -32,7 +33,7 @@ import {
 } from '@/utils/guestStripsDb'
 
 import { PHOTO_FILTER_MAP } from '../../constants/filters'
-import { STRIP_TEMPLATES, STRIP_TEMPLATE_MAP } from '../../constants/stripTemplates'
+import { DEFAULT_TEMPLATE_ID } from '../../constants/stripTemplates'
 import { composeShareCard, type ShareCard } from '../../utils/composeShareCard'
 import { composeStrip, type ComposedStrip } from '../../utils/composeStrip'
 import { ShareStripDialog } from './ShareStripDialog'
@@ -120,8 +121,8 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
   // Read the frozen design snapshot (taken when Create was pressed), not the live
   // store — so a later host filter change can't alter a strip already created.
   const resultConfig = usePhotosStore((state) => state.resultConfig)
-  const templateId = resultConfig?.templateId
-  const template = (templateId && STRIP_TEMPLATE_MAP[templateId]) || STRIP_TEMPLATES[0]
+  const template = useTemplate(resultConfig?.templateId ?? DEFAULT_TEMPLATE_ID)
+  const templateName = useTemplateName()
   const filter = resultConfig?.filter ?? 'none'
   const backdrop = resolveBackdrop(resultConfig?.backdrop)
   // Stable ref from the frozen snapshot (avoid `?? []` here — a fresh array each
@@ -586,7 +587,7 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
           </div>
           <figcaption className={styles.stripMeta}>
             {t('result.stripMeta', {
-              template: t(`templates.${template.label}`),
+              template: templateName(template),
               cuts: SHOT_COUNT,
             })}
           </figcaption>

@@ -20,6 +20,7 @@ import { usePhotosStore } from '@/store/usePhotosStore'
 import { useRoomStore } from '@/store/useRoomStore'
 import { useSessionStore } from '@/store/useSessionStore'
 import { useStripStore } from '@/store/useStripStore'
+import { useTemplatesStore } from '@/store/useTemplatesStore'
 import { useTipsStore } from '@/store/useTipsStore'
 import { SocketEvents } from '@/types/events'
 
@@ -61,6 +62,11 @@ export function RoomPage() {
   // Keeps a recovery copy of the shots taken here, and puts them back if this person
   // was interrupted mid-session and has come back to the same room.
   useBoothDraft(mode, roomId ?? '')
+  // The templates uploaded in the portal. The picker has the built-in ones either way.
+  const loadTemplates = useTemplatesStore((state) => state.load)
+  useEffect(() => {
+    void loadTemplates()
+  }, [loadTemplates])
   const status = useRoomStore((state) => state.status)
   const roomFull = useRoomStore((state) => state.roomFull)
   const roomEnded = useRoomStore((state) => state.roomEnded)

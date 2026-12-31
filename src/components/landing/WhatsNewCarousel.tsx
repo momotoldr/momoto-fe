@@ -1,5 +1,12 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
@@ -7,22 +14,25 @@ import { ANALYTICS_EVENTS, TRACK_IDS, trackClick, trackEvents } from '@/analytic
 import {
   BANNER_ASPECT,
   BANNER_ASPECT_MOBILE,
+  BANNER_MOBILE_MEDIA,
   bannerExpired,
   type BannerPromo,
   type WhatsNewBanner,
   WHATS_NEW,
 } from '@/constants/whatsNew'
 import { type PromoCardKind, useActivityPromos } from '@/features/promos/promoState'
+import { useUploadedBanners } from '@/hooks/useUploadedBanners'
 import { useAuthStore } from '@/store/useAuthStore'
+import { loadImage } from '@/utils/composeStrip'
 
 import styles from './WhatsNewCarousel.module.scss'
 
 /** How long a slide stays before the carousel moves on by itself. */
 const AUTOPLAY_MS = 6000
 
-/** Phones get the 2:1 box only when some banner has phone art to fill it; otherwise
- * the wide art keeps its own shape there too. */
-const HAS_MOBILE_ART = WHATS_NEW.some((banner) => banner.imageMobile)
+/** For this long after the page opens, a pointer over the row is just where it was left: it
+ * doesn't stop uploaded banners from going first. After that it's someone reading. */
+const SETTLE_MS = 3000
 
 /** The card state a promo banner stands for, from `useActivityPromos`. A banner sells the
  * offer itself, so the partner one runs only while linking can still earn it — not for
@@ -39,10 +49,65 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+/** A banner's art in one language. When the language changes, the old art stays up until the
+ * new one has loaded: swapping `src` straight away empties the band while it downloads. */
+function BannerPicture({
+  wide,
+  phone,
+  alt,
+  near,
+  current,
+  onBroken,
+}: {
+  wide: string
+  phone?: string
+  alt: string
+  /** In view or next in line, so worth loading now. */
+  near: boolean
+  current: boolean
+  onBroken: () => void
+}) {
+  const [shown, setShown] = useState({ wide, phone, alt })
+  useEffect(() => {
+    if (shown.wide === wide && shown.phone === phone && shown.alt === alt) return
+    let stale = false
+    const show = () => {
+      if (!stale) setShown({ wide, phone, alt })
+    }
+    // Out of sight there is nothing to keep up, and no reason to download it yet.
+    if (!near) return show()
+    const art = phone && window.matchMedia(BANNER_MOBILE_MEDIA).matches ? phone : wide
+    // Art that won't load is shown anyway, for its description and `onBroken`.
+    loadImage(art).then(show, show)
+    return () => {
+      stale = true
+    }
+  }, [wide, phone, alt, near, shown])
+
+  return (
+    <picture>
+      {shown.phone && <source media={BANNER_MOBILE_MEDIA} srcSet={shown.phone} />}
+      <img
+        src={shown.wide}
+        alt={shown.alt}
+        className={styles.image}
+        loading={near ? 'eager' : 'lazy'}
+        // The slide in view changes art only once it's loaded; `async` would let the browser
+        // paint the empty band for a moment first.
+        decoding={current ? 'sync' : 'async'}
+        draggable={false}
+        onError={onBroken}
+      />
+    </picture>
+  )
+}
+
 /** A full-width band of advert banners above the landing hero — today, the promos.
  *
- * The slides come from `WHATS_NEW`, minus any banner past its `until` date and any promo banner whose promo is off for this
- * visitor (both flags, `/promos`, end date, account state); none left renders nothing. The track is a native
+ * The slides are the banners uploaded in the portal, then `WHATS_NEW`, minus any past its
+ * `until` date and any promo banner whose promo is off for this visitor (both flags,
+ * `/promos`, end date, account state); none left renders nothing. Uploaded ones that arrive
+ * once the carousel has been touched or has moved go last instead. The track is a native
  * scroll-snap row, so phones swipe it with no gesture code, and the dots / arrows just
  * scroll it. The active slide is read back from the scroll position, which keeps the dots
  * right however the row was moved.
@@ -60,8 +125,27 @@ export function WhatsNewCarousel() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const activityPromos = useActivityPromos()
 
-  const banners = WHATS_NEW.flatMap((banner) => {
-    if (bannerExpired(banner)) return []
+  // Set once anyone has swiped, or the row has left its first slide by itself.
+  const movedRef = useRef(false)
+  const [openedAt] = useState(() => performance.now())
+  const uploaded = useUploadedBanners(
+    lang,
+    () =>
+      !movedRef.current &&
+      !focused &&
+      (!hovered || performance.now() - openedAt < SETTLE_MS) &&
+      (trackRef.current?.scrollLeft ?? 0) < 1
+  )
+  /** Uploaded banners whose art failed to load: an empty slide is worse than none. */
+  const [broken, setBroken] = useState<string[]>([])
+  // New first slides mustn't push the row along: browsers keep the old one in view.
+  useLayoutEffect(() => {
+    if (uploaded.lead) trackRef.current?.scrollTo({ left: 0 })
+  }, [uploaded])
+
+  const all = uploaded.lead ? [...uploaded.items, ...WHATS_NEW] : [...WHATS_NEW, ...uploaded.items]
+  const banners = all.flatMap((banner) => {
+    if (bannerExpired(banner) || broken.includes(banner.key)) return []
     const state = banner.promo ? promoShown(banner.promo, activityPromos) : null
     return banner.promo && !state ? [] : [{ banner, state }]
   })
@@ -98,6 +182,7 @@ export function WhatsNewCarousel() {
     const track = trackRef.current
     if (!track || track.clientWidth === 0) return
     const index = Math.round(track.scrollLeft / track.clientWidth)
+    if (index > 0) movedRef.current = true
     setActive(Math.min(Math.max(index, 0), count - 1))
   }
 
@@ -135,25 +220,25 @@ export function WhatsNewCarousel() {
 
   if (count === 0) return null
 
+  // Phones get the 2:1 box only when some banner has phone art to fill it; otherwise the
+  // wide art keeps its own shape there too.
+  const hasMobileArt = all.some((banner) => banner.imageMobile)
   const aspectVars = {
     '--banner-aspect': BANNER_ASPECT,
-    '--banner-aspect-mobile': HAS_MOBILE_ART ? BANNER_ASPECT_MOBILE : BANNER_ASPECT,
+    '--banner-aspect-mobile': hasMobileArt ? BANNER_ASPECT_MOBILE : BANNER_ASPECT,
   } as CSSProperties
 
   const art = (banner: WhatsNewBanner, index: number) => (
-    <picture>
-      {banner.imageMobile && (
-        <source media="(max-width: 639px)" srcSet={banner.imageMobile[lang]} />
-      )}
-      <img
-        src={banner.image[lang]}
-        alt={t(`landing.whatsNew.items.${banner.key}.alt`)}
-        className={styles.image}
-        loading={index === 0 ? 'eager' : 'lazy'}
-        decoding="async"
-        draggable={false}
-      />
-    </picture>
+    <BannerPicture
+      wide={banner.image[lang]}
+      phone={banner.imageMobile?.[lang]}
+      alt={banner.alt?.[lang] ?? t(`landing.whatsNew.items.${banner.key}.alt`)}
+      near={Math.abs(index - current) <= 1}
+      current={index === current}
+      onBroken={() => {
+        if (banner.alt) setBroken((keys) => [...keys, banner.key])
+      }}
+    />
   )
 
   return (
@@ -169,7 +254,14 @@ export function WhatsNewCarousel() {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
       }}
     >
-      <div ref={trackRef} className={styles.track} onScroll={onScroll}>
+      <div
+        ref={trackRef}
+        className={styles.track}
+        onScroll={onScroll}
+        onPointerDown={() => {
+          movedRef.current = true
+        }}
+      >
         {banners.map(({ banner, state }, index) => (
           <div
             key={banner.key}

@@ -132,7 +132,8 @@ Per-environment files: `.env.development.local`, `.env.staging`, `.env.productio
 
 Deploy config lives in [wrangler.jsonc](wrangler.jsonc): SPA fallback, so deep links like
 `/room/ABCD` survive a reload. Security headers (CSP, Permissions-Policy, HSTS) are in
-[public/_headers](public/_headers). Its `connect-src` must list your API and broker hosts.
+[public/_headers](public/_headers). Its `connect-src` must list your API, broker and
+uploaded-media hosts.
 
 ## Releasing
 

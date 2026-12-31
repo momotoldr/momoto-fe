@@ -12,7 +12,8 @@
  *
  * 1. `/` serves THIS build's entry script (`/assets/index-<hash>.js`), not a cached one.
  * 2. `/room/SMOKE` still falls back to the SPA shell.
- * 3. The CSP `connect-src` lets the page reach this environment's API.
+ * 3. The CSP `connect-src` lets the page reach this environment's API and its media host,
+ *    where uploaded strip templates are.
  * 4. `robots.txt` blocks everything on staging, and does not on production.
  *
  * It cannot see a socket or WebRTC failure — after a staging deploy, still open a booth
@@ -96,7 +97,9 @@ async function checks() {
 
   const csp = home.headers.get('content-security-policy') ?? ''
   const connectSrc = csp.match(/connect-src ([^;]+)/)?.[1].split(/\s+/) ?? []
-  if (!connectSrc.includes(apiOrigin)) failures.push(`connect-src does not allow ${apiOrigin}`)
+  for (const origin of [apiOrigin, target.mediaOrigin]) {
+    if (!connectSrc.includes(origin)) failures.push(`connect-src does not allow ${origin}`)
+  }
 
   const robots = await get('/robots.txt')
   const blocksAll = blocksEveryone(robots.body)
