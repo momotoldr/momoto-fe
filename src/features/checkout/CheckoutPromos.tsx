@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import { env } from '@/env'
 import { formatIdr } from '@/features/profile/profileData'
-import { BundleMiniArt, ReadyMiniArt } from '@/features/promos/PromoArt'
+import { BundleMiniArt, PackMiniArt, ReadyMiniArt } from '@/features/promos/PromoArt'
+import { packOn } from '@/features/promos/promoState'
 import { cn } from '@/lib/utils'
 import type { PaymentQuote, Promos } from '@/types/promoType'
 
@@ -16,6 +17,8 @@ interface CheckoutPromosProps {
   scrapbooks: number
   /** Whether the cart holds a finished scrapbook at all (ticked or not). */
   cartHasScrapbook: boolean
+  /** Unpaid strips in the cart that could be ticked, ticked or not. */
+  cartStrips: number
   /** The server's price for the selection; null until it answers. */
   quote: PaymentQuote | null
 }
@@ -28,10 +31,12 @@ interface CheckoutPromosProps {
  * says that.
  *
  * - **Scrapbook bundle** shows while the offer is on and the cart has a finished scrapbook.
+ * - **Strip pack** (New Year 2027) shows while the offer is on, except beside an applied Buy
+ *   1 Get 1: that's the better deal, and a third strip would trade it for the pack.
  * - **Buy 1 Get 1** shows only to someone holding a ready reward.
  *
  * Applied follows the server's quote when it has answered; until then the same rule as
- * `priceOrder` (bundles take 3 strips each, then buy 1 get 1 on two of what's left) says
+ * `priceOrder` (bundles take 3 strips each, packs 3 of what's left, then buy 1 get 1 on two of the rest) says
  * it, so the card doesn't wait on the network to react to a tick.
  */
 export function CheckoutPromos({
@@ -39,6 +44,7 @@ export function CheckoutPromos({
   strips,
   scrapbooks,
   cartHasScrapbook,
+  cartStrips,
   quote,
 }: CheckoutPromosProps) {
   const { t } = useTranslation()
@@ -52,11 +58,17 @@ export function CheckoutPromos({
     cartHasScrapbook
   const showBogo =
     env.partnerPromoEnabled && promos?.partner.enabled === true && promos.partner.state === 'ready'
-  if (!showBundle && !showBogo) return null
+  const pack = promos?.pack
+  const packOffered = packOn(promos)
+  if (!showBundle && !showBogo && !packOffered) return null
 
   const bundles = showBundle ? Math.min(scrapbooks, Math.floor(strips / perBundle)) : 0
   const bundleApplied = quote ? quote.bundles > 0 : bundles > 0
-  const looseStrips = strips - bundles * perBundle
+  const unbundled = strips - bundles * perBundle
+  const perPack = pack?.strips ?? 3
+  const packs = packOffered ? Math.floor(unbundled / perPack) : 0
+  const packApplied = quote ? (quote.packs ?? 0) > 0 : packs > 0
+  const looseStrips = unbundled - packs * perPack
   const bogoApplied = quote ? quote.bogo : looseStrips >= 2
 
   // What to tick next, in the same order the server applies them.
@@ -65,6 +77,14 @@ export function CheckoutPromos({
     scrapbooks === 0
       ? t('promos.checkout.selectScrapbook')
       : t('promos.checkout.selectStrips', { count: Math.max(1, perBundle - strips) })
+  // Short of a pack even with every strip ticked: it takes another strip, not another tick.
+  const packHint =
+    cartStrips - bundles * perBundle < perPack
+      ? t('promos.checkout.takeStrips', {
+          count: perPack - (cartStrips - bundles * perBundle),
+        })
+      : t('promos.checkout.selectStrips', { count: Math.max(1, perPack - unbundled) })
+  const showPack = packOffered && (packApplied || !(showBogo && bogoApplied))
   const bogoHint = t('promos.checkout.selectStrips', { count: Math.max(1, 2 - looseStrips) })
 
   return (
@@ -75,11 +95,26 @@ export function CheckoutPromos({
           applied={bundleApplied}
           Art={BundleMiniArt}
           tag={t('promos.checkout.bundleTag')}
-          line={t('promos.bundle.headline', {
+          // The tag already says scrapbook. Short, like the lines below: on a phone the promo
+          // cards' longer ones lose their price here.
+          line={t('promos.checkout.bundleLine', {
             count: perBundle,
             price: formatIdr(bundle?.price ?? 0),
           })}
           hint={bundleHint}
+        />
+      )}
+      {showPack && (
+        <PromoRow
+          tone="gold"
+          applied={packApplied}
+          Art={PackMiniArt}
+          tag={t('promos.pack.tag')}
+          line={t('promos.checkout.stripsLine', {
+            count: perPack,
+            price: formatIdr(pack?.price ?? 0),
+          })}
+          hint={packHint}
         />
       )}
       {showBogo && (
@@ -88,7 +123,10 @@ export function CheckoutPromos({
           applied={bogoApplied}
           Art={ReadyMiniArt}
           tag={t('promos.tagBogo')}
-          line={t('promos.ready.headline', { price: formatIdr(env.stripPrintPriceIdr) })}
+          line={t('promos.checkout.stripsLine', {
+            count: 2,
+            price: formatIdr(env.stripPrintPriceIdr),
+          })}
           hint={bogoHint}
         />
       )}
@@ -104,7 +142,7 @@ function PromoRow({
   line,
   hint,
 }: {
-  tone: 'mint' | 'rose'
+  tone: 'mint' | 'rose' | 'gold'
   applied: boolean
   Art: (props: { className?: string }) => React.JSX.Element
   tag: string
@@ -113,12 +151,7 @@ function PromoRow({
 }) {
   const { t } = useTranslation()
   return (
-    <div
-      className={cn(
-        styles.row,
-        applied ? (tone === 'mint' ? styles.mint : styles.rose) : styles.waiting
-      )}
-    >
+    <div className={cn(styles.row, applied ? styles[tone] : styles.waiting)}>
       <Art className={styles.art} />
       <span className={styles.text}>
         <span className={styles.tag}>{tag}</span>

@@ -279,8 +279,9 @@ export function CartPage() {
   // With one off, the total is still the server's, just not dressed as a deal.
   const selectedBogo = env.partnerPromoEnabled && selectedQuote?.bogo === true
   const selectedBundled = env.bundlePromoEnabled && (selectedQuote?.bundles ?? 0) > 0
+  const selectedPacked = env.packPromoEnabled && (selectedQuote?.packs ?? 0) > 0
   const selectedList =
-    (selectedBogo || selectedBundled) &&
+    (selectedBogo || selectedBundled || selectedPacked) &&
     selectedQuote?.listAmount != null &&
     selectedQuote.grossAmount != null &&
     selectedQuote.listAmount > selectedQuote.grossAmount
@@ -937,6 +938,7 @@ export function CartPage() {
               strips={selectedStrips.length}
               scrapbooks={selectedScrapbooks.length}
               cartHasScrapbook={scrapbooks.length > 0}
+              cartStrips={selectableStrips.length}
               quote={selectedQuote}
             />
           </div>
@@ -1043,6 +1045,7 @@ export function CartPage() {
         promo={{
           bogo: env.partnerPromoEnabled && (attempt?.bogo ?? checkoutQuote?.bogo ?? false),
           bundled: env.bundlePromoEnabled ? (attempt?.bundled ?? checkoutQuote?.bundles ?? 0) : 0,
+          packs: env.packPromoEnabled ? (attempt?.packs ?? checkoutQuote?.packs ?? 0) : 0,
         }}
         onChoose={(method) => void chooseMethod(method)}
         onCheckPaid={checkPaid}

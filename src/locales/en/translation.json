@@ -1956,6 +1956,14 @@
       "headline_one": "Scrapbook + {{count}} strip only {{price}}",
       "headline_other": "Scrapbook + {{count}} strips only {{price}}"
     },
+    "pack": {
+      "tag": "New Year promo",
+      "headline_one": "{{count}} strip only {{price}}",
+      "headline_other": "{{count}} strips only {{price}}",
+      "moreLead_one": "{{count}} more strip,",
+      "moreLead_other": "{{count}} more strips,",
+      "moreHeadline": "{{total}} for {{price}}"
+    },
     "dismiss": "Hide for 7 days",
     "partnerLine": "strips for you both once you're linked.",
     "earned": "Linked! You both got Buy 1 Get 1 on strips.",
@@ -1966,7 +1974,11 @@
       "applied": "Applied",
       "selectScrapbook": "Select a scrapbook",
       "selectStrips_one": "Select {{count}} more strip",
-      "selectStrips_other": "Select {{count}} more strips"
+      "selectStrips_other": "Select {{count}} more strips",
+      "bundleLine": "+ {{count}} strips {{price}}",
+      "stripsLine": "{{count}} for {{price}}",
+      "takeStrips_one": "Take {{count}} more strip",
+      "takeStrips_other": "Take {{count}} more strips"
     },
     "chip": "Promo: {{name}}",
     "chipBundle": "{{percent}}% Off Scrapbook",

@@ -11,6 +11,9 @@ import type { Promos } from '@/types/promoType'
  */
 export type PromoCardKind = 'partnerInvite' | 'partnerReady' | 'bundle'
 
+/** The result screen's card can also be the strip pack, which has no chip or pop-up. */
+export type ResultCardKind = PromoCardKind | 'pack'
+
 /** Whether an end date (ISO) has passed. Null never ends. */
 function ended(endsAt: string | null): boolean {
   return endsAt !== null && new Date(endsAt).getTime() <= Date.now()
@@ -40,15 +43,27 @@ export function bundleOn(promos: Promos | null): boolean {
   return env.bundlePromoEnabled && env.scrapbookEnabled && promos?.bundle.enabled === true
 }
 
+/** Whether the strip pack ("3 strips only Rp 27.000") shows. */
+export function packOn(promos: Promos | null): boolean {
+  const pack = promos?.pack
+  return (
+    env.packPromoEnabled && env.paymentsEnabled && pack?.enabled === true && !ended(pack.endsAt)
+  )
+}
+
 /**
- * The result screen's one card: the partner promo first (it's the one tied to this
- * account's next purchase), then the bundle offer.
+ * The result screen's one card. A reward this account already holds first (it's the better
+ * deal, and tied to their next purchase), then the strip pack — the one that goes stale —
+ * then the partner invite, then the bundle offer.
  */
 export function resultCard(
   promos: Promos | null,
   viewer: { isAuthenticated: boolean; linked: boolean }
-): PromoCardKind | null {
-  return partnerCard(promos, viewer) ?? (bundleOn(promos) ? 'bundle' : null)
+): ResultCardKind | null {
+  const partner = partnerCard(promos, viewer)
+  if (partner === 'partnerReady') return partner
+  if (packOn(promos)) return 'pack'
+  return partner ?? (bundleOn(promos) ? 'bundle' : null)
 }
 
 /**

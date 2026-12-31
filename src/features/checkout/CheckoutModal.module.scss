@@ -118,7 +118,8 @@
 }
 
 .promoTagRose,
-.promoTagMint {
+.promoTagMint,
+.promoTagGold {
   @apply rounded-full border px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.1em];
 }
 
@@ -132,6 +133,12 @@
   border-color: #a7f3d0;
   background: #ecfdf5;
   color: #047857;
+}
+
+.promoTagGold {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #b45309;
 }
 
 /* What to do when a paid order doesn't flip — under the waiting state, set off by a rule. */

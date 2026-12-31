@@ -3,7 +3,7 @@ import type { PaymentMethod } from '@/types/stripType'
 /**
  * The soft-launch promos (docs/PLAN-promos.md), as `GET /promos` reports them.
  *
- * `enabled` is core's flag (for the bundle, its price and end date too). The UI shows a
+ * `enabled` is core's flag (for the bundle and the pack, its price and end date too). The UI shows a
  * promo only when that and its own `VITE_*_PROMO_ENABLED` are both on.
  */
 
@@ -34,6 +34,20 @@ export interface Promos {
     /** The same items at list price, for the struck-through figure. */
     listPrice: number | null
   }
+  /**
+   * The strip pack (New Year 2027): any 3 unpaid strips in one checkout for one price.
+   * Absent from a core that predates it.
+   */
+  pack?: {
+    enabled: boolean
+    endsAt: string | null
+    /** Strips in one pack (3). */
+    strips: number
+    /** The strips together, in whole rupiah. Null while it's off. */
+    price: number | null
+    /** The same strips at list price. */
+    listPrice: number
+  }
 }
 
 /** `POST /payments/quote`: what a selection would cost, promos applied. */
@@ -49,6 +63,8 @@ export interface PaymentQuote {
   bogo: boolean
   /** Scrapbook bundles in it: each one finished scrapbook + 3 of its unpaid strips. */
   bundles: number
+  /** Strip packs in it: each 3 strips the bundles didn't take. Absent from an older core. */
+  packs?: number
   /** The channels switched on in core, in display order. Absent from an older core. */
   methods?: PaymentMethod[]
   /**

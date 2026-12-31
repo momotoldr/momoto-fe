@@ -1949,6 +1949,14 @@
       "headline_one": "Scrapbook + {{count}} strip cuma {{price}}",
       "headline_other": "Scrapbook + {{count}} strip cuma {{price}}"
     },
+    "pack": {
+      "tag": "Promo Tahun Baru",
+      "headline_one": "{{count}} strip cuma {{price}}",
+      "headline_other": "{{count}} strip cuma {{price}}",
+      "moreLead_one": "{{count}} strip lagi,",
+      "moreLead_other": "{{count}} strip lagi,",
+      "moreHeadline": "{{total}} strip cuma {{price}}"
+    },
     "dismiss": "Sembunyikan 7 hari",
     "partnerLine": "strip untuk kalian berdua setelah terhubung.",
     "earned": "Terhubung! Kalian berdua dapat Beli 1 Gratis 1 untuk strip.",
@@ -1959,7 +1967,11 @@
       "applied": "Diterapkan",
       "selectScrapbook": "Pilih scrapbook",
       "selectStrips_one": "Pilih {{count}} strip lagi",
-      "selectStrips_other": "Pilih {{count}} strip lagi"
+      "selectStrips_other": "Pilih {{count}} strip lagi",
+      "bundleLine": "+ {{count}} strip {{price}}",
+      "stripsLine": "{{count}} strip {{price}}",
+      "takeStrips_one": "Ambil {{count}} strip lagi",
+      "takeStrips_other": "Ambil {{count}} strip lagi"
     },
     "chip": "Promo: {{name}}",
     "chipBundle": "Diskon Scrapbook {{percent}}%",
