@@ -8,14 +8,17 @@ import type { PromoPlacement } from '@/analytics/events'
 import { env } from '@/env'
 import { formatIdr } from '@/features/profile/profileData'
 import { cn } from '@/lib/utils'
+import { useCartStore } from '@/store/useCartStore'
 import { usePromoStore } from '@/store/usePromoStore'
 
-import { BundleArt, PartnerArt, ReadyArt } from './PromoArt'
-import type { PromoCardKind } from './promoState'
+import { BundleArt, PackArt, PartnerArt, ReadyArt } from './PromoArt'
+import type { ResultCardKind } from './promoState'
 import styles from './PromoCard.module.scss'
 
+const TONE = { partner: styles.rose, bundle: styles.mint, pack: styles.gold } as const
+
 interface PromoCardProps {
-  kind: PromoCardKind
+  kind: ResultCardKind
   /** Where tapping the card goes. */
   to: string
   placement: PromoPlacement
@@ -30,12 +33,15 @@ interface PromoCardProps {
  * is a card people skip (user, 2026-10-27). The longer story lives where it leads.
  *
  * Partner promo in rose (the profile hero's), the bundle in mint (the landing gradient's
- * other end), so the two never read as one offer.
+ * other end), the strip pack in gold, so no two read as one offer.
  */
 export function PromoCard({ kind, to, placement, onDismiss }: PromoCardProps) {
   const { t } = useTranslation()
   const bundle = usePromoStore((state) => state.promos?.bundle)
-  const promo = kind === 'bundle' ? 'bundle' : 'partner'
+  const pack = usePromoStore((state) => state.promos?.pack)
+  // Unpaid strips in the cart, this one included: how far along the pack they are.
+  const held = useCartStore((state) => state.items.filter((item) => !item.paid).length)
+  const promo = kind === 'bundle' || kind === 'pack' ? kind : 'partner'
 
   useEffect(() => {
     trackEvents(ANALYTICS_EVENTS.PROMO_CARD_SHOWN, { promo, state: kind, placement })
@@ -70,15 +76,31 @@ export function PromoCard({ kind, to, placement, onDismiss }: PromoCardProps) {
           Art: BundleArt,
         }
       }
+      case 'pack': {
+        const strips = pack?.strips ?? 3
+        const price = formatIdr(pack?.price ?? 0)
+        const missing = strips - held
+        // Started but short of 3: say how many are left. Otherwise, the offer itself.
+        return missing > 0 && missing < strips
+          ? {
+              tag: t('promos.pack.tag'),
+              lead: t('promos.pack.moreLead', { count: missing }),
+              headline: t('promos.pack.moreHeadline', { total: strips, price }),
+              Art: PackArt,
+            }
+          : {
+              tag: t('promos.pack.tag'),
+              lead: null,
+              headline: t('promos.pack.headline', { count: strips, price }),
+              Art: PackArt,
+            }
+      }
     }
   })()
   const { Art } = copy
 
   return (
-    <section
-      className={cn(styles.card, kind === 'bundle' ? styles.mint : styles.rose)}
-      aria-label={copy.tag}
-    >
+    <section className={cn(styles.card, TONE[promo])} aria-label={copy.tag}>
       <Link
         to={to}
         className={styles.link}

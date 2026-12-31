@@ -20,6 +20,12 @@
   --promo-accent: #047857;
 }
 
+.gold {
+  border-color: #fde68a;
+  background: #fffbeb;
+  --promo-accent: #b45309;
+}
+
 /* The whole card is the link. */
 .link {
   @apply absolute inset-0 flex items-center no-underline outline-none;

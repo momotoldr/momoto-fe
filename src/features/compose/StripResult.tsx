@@ -13,7 +13,7 @@ import { FEEDBACK_POPUP_DELAY_MS } from '@/constants/feedback'
 import { ROUTES } from '@/constants/routes'
 import { env } from '@/env'
 import { PromoCard } from '@/features/promos/PromoCard'
-import { resultCard, type PromoCardKind } from '@/features/promos/promoState'
+import { resultCard, type ResultCardKind } from '@/features/promos/promoState'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
 import { usePromoStore } from '@/store/usePromoStore'
@@ -75,15 +75,21 @@ function withSlotsLeft(t: TFunction, message: string, held: number): string {
 /**
  * Where the result screen's promo card leads. The partner invite goes to the Partner tab
  * (through sign-in for a guest); a ready reward to the cart, where this strip just landed;
- * the bundle to the scrapbook shelf.
+ * the bundle to the scrapbook shelf; the strip pack to the cart once it holds enough, and
+ * until then back to the booth for another strip.
  */
-function promoTarget(kind: PromoCardKind, isAuthenticated: boolean): string {
+function promoTarget(
+  kind: ResultCardKind,
+  isAuthenticated: boolean,
+  packComplete: boolean
+): string {
   const partnerTab = `${ROUTES.profile}?tab=partner`
   if (kind === 'partnerInvite') {
     return isAuthenticated
       ? partnerTab
       : `${ROUTES.login}?redirect=${encodeURIComponent(partnerTab)}`
   }
+  if (kind === 'pack') return packComplete ? ROUTES.cart : ROUTES.photobooth
   return kind === 'partnerReady' ? ROUTES.cart : ROUTES.scrapbook
 }
 
@@ -118,6 +124,9 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
     void loadPromos()
   }, [loadPromos, isAuthenticated])
   const promoCard = resultCard(promos, { isAuthenticated, linked })
+  const packComplete = useCartStore(
+    (state) => state.items.filter((item) => !item.paid).length >= (promos?.pack?.strips ?? 3)
+  )
   // Read the frozen design snapshot (taken when Create was pressed), not the live
   // store — so a later host filter change can't alter a strip already created.
   const resultConfig = usePhotosStore((state) => state.resultConfig)
@@ -645,7 +654,7 @@ export function StripResult({ onRetake, retakeBlockedReason }: StripResultProps)
           {promoCard && (
             <PromoCard
               kind={promoCard}
-              to={promoTarget(promoCard, isAuthenticated)}
+              to={promoTarget(promoCard, isAuthenticated, packComplete)}
               placement="result"
             />
           )}

@@ -76,6 +76,8 @@ export interface PaymentAttempt {
   bogo: boolean
   /** How many scrapbook bundles (one scrapbook + 3 strips each) priced it. */
   bundled: number
+  /** How many strip packs (3 strips for one price) priced it. Absent from an older core. */
+  packs?: number
   /** The method's admin fee, already inside `grossAmount`; 0 for none. */
   adminFee: number
 }

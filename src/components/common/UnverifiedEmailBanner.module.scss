@@ -1,8 +1,10 @@
+/* On a phone: icon and text, the buttons on their own line under the text, × in the corner.
+   From sm: everything on one line. */
 /* Amber, not red: this is a "do this before you need it" prompt, not an error. The
    account works fine — only recovery is missing. */
 .banner {
-  @apply flex w-full flex-wrap items-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2.5;
-  @apply sm:flex-nowrap sm:px-6;
+  @apply relative flex w-full flex-wrap items-start gap-x-3 gap-y-2 border-b border-amber-200 bg-amber-50 py-2.5 pl-4 pr-12;
+  @apply sm:flex-nowrap sm:items-center sm:px-6;
   @apply dark:border-amber-900/50 dark:bg-amber-950/40;
 }
 
@@ -15,10 +17,10 @@
   @apply size-4;
 }
 
-/* Takes the slack so the buttons stay hard right on a wide screen and wrap
-   underneath on a narrow one. */
+/* Takes the slack, so the buttons stay hard right on a wide screen. An address is one long
+   word, so it may break anywhere. */
 .text {
-  @apply min-w-0 flex-1 text-[0.8125rem] leading-snug text-amber-900 dark:text-amber-100;
+  @apply min-w-0 flex-1 [overflow-wrap:anywhere] text-[0.8125rem] leading-snug text-amber-900 dark:text-amber-100;
 }
 
 .title {
@@ -30,7 +32,10 @@
 }
 
 .actions {
-  @apply flex shrink-0 items-center gap-1.5;
+  /* A full-width row on a phone, indented to the text (icon + gap). The text's own basis is
+     0, so without this it would shrink to a sliver before anything wrapped. */
+  @apply flex basis-full flex-wrap items-center gap-1.5 pl-10;
+  @apply sm:shrink-0 sm:basis-auto sm:flex-nowrap sm:pl-0;
 }
 
 .action {
@@ -42,7 +47,8 @@
 }
 
 .close {
-  @apply flex size-8 shrink-0 items-center justify-center rounded-md text-amber-700/70;
+  @apply absolute right-2 top-2 flex size-8 shrink-0 items-center justify-center rounded-md text-amber-700/70;
+  @apply sm:static;
   @apply transition-colors hover:bg-amber-100 hover:text-amber-900;
   @apply dark:text-amber-300/70 dark:hover:bg-amber-900/50 dark:hover:text-amber-100;
 }

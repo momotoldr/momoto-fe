@@ -1,10 +1,11 @@
 /* The checkout bar's promo cards (mockup "Momoto promo cards" › Checkout bar): slim rows
  * that light up in their promo's colour once applied, and sit greyed out — art faded —
- * while the selection doesn't qualify yet. Stacked on a phone, side by side from sm. The
- * colours are fixed like the promo cards', so they read the same on either theme. */
+ * while the selection doesn't qualify yet. Stacked on a phone, side by side from md
+ * (at sm half the width cuts the prices off). The colours are fixed like the promo cards',
+ * so they read the same on either theme. */
 
 .promos {
-  @apply grid grid-cols-1 gap-2 sm:grid-cols-2;
+  @apply grid grid-cols-1 gap-2 md:grid-cols-2;
 }
 
 .row {
@@ -23,6 +24,13 @@
   background: #fff1f2;
   --promo-accent: #be123c;
   --promo-pill: #e11d48;
+}
+
+.gold {
+  border-color: #fde68a;
+  background: #fffbeb;
+  --promo-accent: #b45309;
+  --promo-pill: #b45309;
 }
 
 .waiting {
@@ -71,4 +79,23 @@
 .hint {
   @apply max-w-[7rem] shrink-0 text-right text-[0.71875rem] font-semibold leading-tight;
   color: #64748b;
+}
+
+/* Phones under 375px: smaller art, hint and pill, so the price still fits. */
+@media (max-width: 23.4rem) {
+  .row {
+    @apply gap-2 pr-2.5;
+  }
+
+  .art {
+    @apply h-10 w-10;
+  }
+
+  .applied {
+    @apply gap-0.5 px-2 text-[0.6875rem];
+  }
+
+  .hint {
+    @apply max-w-[5.25rem];
+  }
 }
