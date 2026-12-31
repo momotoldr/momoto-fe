@@ -50,7 +50,7 @@ interface CheckoutModalProps {
    * The promos that priced it (docs/PLAN-promos.md), each already gated on its UI flag:
    * shown as tags under the total.
    */
-  promo: { bogo: boolean; bundled: number }
+  promo: { bogo: boolean; bundled: number; packs: number }
   onChoose: (method: PaymentMethod) => void
   /**
    * "Check payment status": ask the server to check with Midtrans (settling the order if the money
@@ -301,11 +301,14 @@ export function CheckoutModal({
             <p className={styles.subtitle}>
               {total === null ? items : t('checkout.summary', { items, total: formatIdr(total) })}
             </p>
-            {(promo.bogo || promo.bundled > 0) && (
+            {(promo.bogo || promo.bundled > 0 || promo.packs > 0) && (
               <p className={styles.promoTags}>
                 {promo.bogo && <span className={styles.promoTagRose}>{t('promos.tagBogo')}</span>}
                 {promo.bundled > 0 && (
                   <span className={styles.promoTagMint}>{t('promos.tagBundle')}</span>
+                )}
+                {promo.packs > 0 && (
+                  <span className={styles.promoTagGold}>{t('promos.pack.tag')}</span>
                 )}
               </p>
             )}

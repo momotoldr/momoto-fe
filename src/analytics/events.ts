@@ -16,7 +16,7 @@
 export type BoothMode = 'solo' | 'date' | 'group'
 export type CommerceItem = 'strips' | 'scrapbook' | 'mixed'
 export type BoothStageName = 'lobby' | 'booth' | 'arrange' | 'result'
-export type PromoName = 'partner' | 'bundle'
+export type PromoName = 'partner' | 'bundle' | 'pack'
 export type PromoPlacement =
   'result' | 'profile' | 'shelf' | 'activities' | 'landing' | 'photobooth' | 'banner'
 

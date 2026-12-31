@@ -270,6 +270,61 @@ export function BundleArt({ className }: { className?: string }) {
   )
 }
 
+/** Strip pack: three strips fanned out under New Year sparks. */
+export function PackArt({ className }: { className?: string }) {
+  return (
+    <svg {...svgProps} className={className}>
+      <circle cx="76" cy="58" r="46" fill="#ffffff" opacity="0.6" />
+      <g transform="translate(30 24) rotate(-16 16 48)">
+        <HeartsStrip
+          photos={[
+            ['#fbcfe8', '#f9a8d4'],
+            ['#fde68a', '#fbbf24'],
+            ['#bae6fd', '#7dd3fc'],
+            ['#fbcfe8', undefined],
+          ]}
+        />
+      </g>
+      <g transform="translate(90 24) rotate(16 16 48)">
+        <HeartsStrip
+          photos={[
+            ['#bbf7d0', '#86efac'],
+            ['#fbcfe8', '#f9a8d4'],
+            ['#fde68a', '#fbbf24'],
+            ['#bae6fd', undefined],
+          ]}
+        />
+      </g>
+      <g transform="translate(60 18)">
+        <ClassicStrip
+          photos={[
+            ['#fde68a', '#f59e0b'],
+            ['#bae6fd', '#38bdf8'],
+            ['#fbcfe8', '#f472b6'],
+            ['#bbf7d0', undefined],
+          ]}
+        />
+      </g>
+      <Spark x={28} y={20} r={11} color="#f59e0b" />
+      <Spark x={122} y={18} r={13} color="#ec4899" />
+      <g transform="translate(66 1) scale(0.2)">
+        <path d={SPARKLE} fill="#a855f7" />
+      </g>
+    </svg>
+  )
+}
+
+/** A small firework: eight rays around an empty centre. */
+function Spark({ x, y, r, color }: { x: number; y: number; r: number; color: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`} stroke={color} strokeWidth={r / 5} strokeLinecap="round">
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+        <path key={angle} d={`M0 ${-r * 0.45} V${-r}`} transform={`rotate(${angle})`} />
+      ))}
+    </g>
+  )
+}
+
 const miniProps = {
   width: 52,
   height: 52,
@@ -361,6 +416,29 @@ export function ReadyMiniArt({ className }: { className?: string }) {
           +1
         </text>
       </g>
+    </svg>
+  )
+}
+
+/** `PackArt` at the checkout bar's size: three strips fanned out under a spark. */
+export function PackMiniArt({ className }: { className?: string }) {
+  const photos = ['#fbcfe8', '#fde68a', '#bae6fd', '#bbf7d0']
+  return (
+    <svg {...miniProps} className={className}>
+      {[
+        { x: 7, rotate: -16, paper: '#ffe3ee' },
+        { x: 32, rotate: 16, paper: '#ffe3ee' },
+        { x: 19.5, rotate: 0, paper: '#fffdf9' },
+      ].map(({ x, rotate, paper }) => (
+        <g key={x} transform={`translate(${x} 11) rotate(${rotate} 6.5 20)`}>
+          <rect width="13" height="40" rx="2" fill={paper} stroke="#e7e1d6" strokeWidth="0.6" />
+          {photos.map((photo, i) => (
+            <rect key={photo} x="1.5" y={1.5 + i * 9.4} width="10" height="8" rx="1" fill={photo} />
+          ))}
+        </g>
+      ))}
+      <Spark x={8} y={8} r={6} color="#f59e0b" />
+      <Spark x={44} y={7} r={6} color="#ec4899" />
     </svg>
   )
 }
