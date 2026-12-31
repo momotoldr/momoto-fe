@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { fetchBanners } from '@/api/services/bannersService'
+import { fetchBanners, savedBanners } from '@/api/services/bannersService'
 import { BANNER_MOBILE_MEDIA, type WhatsNewBanner } from '@/constants/whatsNew'
 import { loadImage } from '@/utils/composeStrip'
 
@@ -10,8 +10,8 @@ interface UploadedBanners {
   lead: boolean
 }
 
-/** The last answer, so coming back to the landing page shows them from the start. */
-let cached: WhatsNewBanner[] = []
+/** The last answer this visit; before there is one, what this browser saved last time. */
+let cached: WhatsNewBanner[] | null = null
 
 /**
  * The first banner's art, ready to show. One that won't load is dropped and the next tried:
@@ -35,12 +35,16 @@ async function withFirstArt(
 }
 
 /**
- * Banners uploaded in the portal. They arrive after the page has loaded, and go first only
- * if `canLead()` still says nobody has touched the carousel; otherwise they're added at the
- * end, so the slide being read never moves. A failure adds nothing and says nothing.
+ * Banners uploaded in the portal. A browser that saw them in the last day opens on them. On a
+ * first visit they arrive after the page has loaded, and go first only if `canLead()` still
+ * says nobody is using the carousel; otherwise they're added at the end, so the slide being
+ * read never moves. A failure adds nothing and says nothing.
  */
 export function useUploadedBanners(lang: 'en' | 'id', canLead: () => boolean): UploadedBanners {
-  const [banners, setBanners] = useState<UploadedBanners>(() => ({ items: cached, lead: true }))
+  const [banners, setBanners] = useState<UploadedBanners>(() => ({
+    items: (cached ??= savedBanners()),
+    lead: true,
+  }))
   const latest = useRef({ lang, canLead })
   latest.current = { lang, canLead }
 
