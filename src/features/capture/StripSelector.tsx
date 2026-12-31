@@ -9,12 +9,7 @@ import { Button } from '@/components/ui/button'
 import { BACKDROPS, BACKDROP_CATEGORIES, resolveBackdrop } from '@/constants/backdrops'
 import { PHOTO_FILTERS, PHOTO_FILTER_MAP } from '@/constants/filters'
 import { STICKERS, STICKER_CATEGORIES } from '@/constants/stickers'
-import {
-  STRIP_TEMPLATES,
-  STRIP_TEMPLATE_MAP,
-  slotAspect,
-  slotRadius,
-} from '@/constants/stripTemplates'
+import { slotAspect, slotRadius } from '@/constants/stripTemplates'
 import { env } from '@/env'
 import { useBackdropFrames } from '@/hooks/useBackdropFrames'
 import { useBackdropSupport } from '@/hooks/useBackdropSupport'
@@ -25,6 +20,7 @@ import { usePhotosStore } from '@/store/usePhotosStore'
 import { useRoomStore } from '@/store/useRoomStore'
 import { useSegmenterStore } from '@/store/useSegmenterStore'
 import { useStripStore } from '@/store/useStripStore'
+import { useTemplate } from '@/store/useTemplatesStore'
 
 import { StickerOverlay } from './StickerOverlay'
 import styles from './StripSelector.module.scss'
@@ -119,7 +115,7 @@ export function StripSelector({
   // the first press silently. "Retake all" is held with them, since it would throw away
   // the strip the pending shot is about to land in.
   const retakePending = retakingSlot !== null
-  const template = STRIP_TEMPLATE_MAP[templateId] ?? STRIP_TEMPLATES[0]
+  const template = useTemplate(templateId)
   // Filter swatches carry a real cut, so they take the cut's shape. A portrait
   // swatch cover-cropped the sides off — barely readable in a date room, where the
   // frame holds two people side by side.

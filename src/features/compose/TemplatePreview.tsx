@@ -5,7 +5,7 @@ import { slotRadius } from '@/constants/stripTemplates'
 import styles from './TemplatePreview.module.scss'
 
 interface TemplatePreviewProps {
-  template: StripTemplate
+  template: Pick<StripTemplate, 'src' | 'aspect' | 'slots'>
   /** Preview width in px; the other dimension follows the template aspect. Default 60. */
   width?: number
   /**
@@ -16,7 +16,7 @@ interface TemplatePreviewProps {
   height?: number
 }
 
-/** Miniature of a template: its SVG background with gray placeholder photo slots. */
+/** Miniature of a template: its background art with gray placeholder photo slots. */
 export function TemplatePreview({ template, width = 60, height }: TemplatePreviewProps) {
   const size = height ? { height, width: height * template.aspect } : { width }
 

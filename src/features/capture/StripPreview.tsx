@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
 
 import { SHOT_COUNT } from '@/constants/capture'
-import { STRIP_TEMPLATES, STRIP_TEMPLATE_MAP, slotRadius } from '@/constants/stripTemplates'
+import { slotRadius } from '@/constants/stripTemplates'
 import { cn } from '@/lib/utils'
 import { usePhotosStore } from '@/store/usePhotosStore'
 import { useStripStore } from '@/store/useStripStore'
+import { useTemplate } from '@/store/useTemplatesStore'
 
 import styles from './StripPreview.module.scss'
 
@@ -22,9 +23,7 @@ export function StripPreview() {
   const frames = usePhotosStore((state) => state.frames)
   const order = usePhotosStore((state) => state.order)
   const retakeSlot = usePhotosStore((state) => state.retakeSlot)
-  const templateId = useStripStore((state) => state.templateId)
-
-  const template = STRIP_TEMPLATE_MAP[templateId] ?? STRIP_TEMPLATES[0]
+  const template = useTemplate(useStripStore((state) => state.templateId))
 
   // Slots in strip order; before the arrange step `order` is unset, so shots simply
   // fill top to bottom in the order they were taken.
